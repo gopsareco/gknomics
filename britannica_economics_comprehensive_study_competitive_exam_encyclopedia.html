@@ -1,0 +1,3356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Britannica Economics — Comprehensive Study &amp; Competitive Exam Encyclopedia</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (Light / Sepia / Dark)
+       Inspired by Encyclopædia Britannica's scholarly editorial heritage
+       ========================================================================== */
+    :root {
+      --navy: #0B2545;
+      --navy-light: #133B6E;
+      --gold: #C59B27;
+      --gold-soft: rgba(197, 155, 39, 0.14);
+      --crimson: #8B1E3F;
+      --crimson-soft: rgba(139, 30, 63, 0.12);
+      --emerald: #146C43;
+      --emerald-soft: rgba(20, 108, 67, 0.12);
+
+      --bg-page: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE8;
+      --bg-sidebar: #F6F3EC;
+      --bg-header: #0B2545;
+
+      --text-main: #1E293B;
+      --text-muted: #526071;
+      --text-heading: #0B2545;
+      --text-on-navy: #FAF8F5;
+
+      --border: #E2DDD3;
+      --border-strong: #CBC3B4;
+      --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 6px 20px rgba(11, 37, 69, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --font-serif: Georgia, 'Playfair Display', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      --header-h: 64px;
+      --sidebar-w: 295px;
+    }
+
+    [data-theme="sepia"] {
+      --bg-page: #F4ECD8;
+      --bg-surface: #FBF6E9;
+      --bg-subtle: #EAE0C8;
+      --bg-sidebar: #EFE5CE;
+      --bg-header: #2C1E14;
+      --text-main: #3B2D1F;
+      --text-muted: #6B5844;
+      --text-heading: #23170D;
+      --border: #DDD0B4;
+      --border-strong: #C5B492;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0D131F;
+      --bg-surface: #151E2E;
+      --bg-subtle: #1D283D;
+      --bg-sidebar: #111827;
+      --bg-header: #070E1A;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --text-heading: #F8FAFC;
+      --border: #263449;
+      --border-strong: #364966;
+      --gold-soft: rgba(197, 155, 39, 0.2);
+      --crimson-soft: rgba(225, 75, 114, 0.18);
+      --emerald-soft: rgba(34, 197, 94, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--text-heading);
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       TOP STICKY HEADER
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--bg-header);
+      color: var(--text-on-navy);
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 14px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #9E7815);
+      color: #0B2545;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: #D9C382;
+      white-space: nowrap;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 42px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .search-input::placeholder { color: rgba(255, 255, 255, 0.68); }
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.75;
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      max-height: 360px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--bg-subtle); }
+    .search-item-title { font-weight: 600; font-size: 0.9rem; color: var(--text-heading); }
+    .search-item-branch { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Header Right Controls */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .progress-bar-mini {
+      width: 54px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-mini > div {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    /* ==========================================================================
+       APP SHELL (Sidebar + Main Workspace)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      height: calc(100vh - var(--header-h));
+      position: sticky;
+      top: var(--header-h);
+      overflow-y: auto;
+      padding: 16px 12px 32px;
+      transition: transform 0.25s ease, width 0.25s ease;
+    }
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      border-right: none;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--text-muted);
+      padding: 8px 10px 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--bg-subtle); }
+    .nav-btn.active {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .nav-btn.active {
+      background: var(--gold);
+      color: #0B2545;
+    }
+    .nav-badge {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+    .nav-btn.active .nav-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: inherit;
+    }
+
+    .exam-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 4px 8px 10px;
+    }
+    .chip {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active, .chip:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    [data-theme="dark"] .chip.active, [data-theme="dark"] .chip:hover {
+      background: var(--gold);
+      color: #0B2545;
+      border-color: var(--gold);
+    }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 26px 32px 64px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       CARDS, BUTTONS & EDITORIAL COMPONENTS
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .btn:hover { background: var(--bg-subtle); }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-gold {
+      background: var(--gold);
+      color: #0B2545;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-success {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      color: var(--text-heading);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+    }
+    .tag-crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: rgba(139, 30, 63, 0.25);
+    }
+    [data-theme="dark"] .tag-crimson { color: #F472B6; }
+    .tag-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(20, 108, 67, 0.25);
+    }
+    [data-theme="dark"] .tag-emerald { color: #4ADE80; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #143663 100%);
+      color: #FAF8F5;
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      margin-bottom: 24px;
+      border-left: 6px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      color: #FAF8F5;
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: rgba(250, 248, 245, 0.88);
+      max-width: 720px;
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+    }
+    .hero-stat strong { color: #F0CB63; font-size: 1.05rem; margin-right: 4px; }
+
+    /* Topic Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .topic-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+    }
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+    .topic-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .topic-card h3 {
+      font-size: 1.06rem;
+      margin: 0;
+    }
+    .topic-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .topic-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Article / Topic Detail View */
+    .article-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a {
+      color: var(--crimson);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .breadcrumb a { color: #F0CB63; }
+
+    .article-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .article-header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+    .article-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .article-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .article-section {
+      margin-bottom: 26px;
+    }
+    .article-section h2 {
+      font-size: 1.28rem;
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .formula-box { border-left-color: var(--gold); }
+    .formula-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .formula-expr {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+    .formula-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .exam-callout {
+      background: var(--crimson-soft);
+      border: 1px solid rgba(139, 30, 63, 0.28);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+    .exam-callout h3 {
+      color: var(--crimson);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .exam-callout h3 { color: #F472B6; }
+    .exam-callout ul { margin: 0; padding-left: 20px; }
+    .exam-callout li { margin-bottom: 6px; font-size: 0.92rem; }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .related-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .related-pill:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE LABS
+       ========================================================================== */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    [data-theme="dark"] .tab-btn.active {
+      background: var(--gold);
+      color: #0B2545;
+      border-color: var(--gold);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .control-group {
+      margin-bottom: 14px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .control-label span.val {
+      font-family: var(--font-mono);
+      color: var(--crimson);
+    }
+    [data-theme="dark"] .control-label span.val { color: #F0CB63; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    [data-theme="dark"] input[type="range"] { accent-color: var(--gold); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .kpi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .kpi-title { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .kpi-value { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--text-heading); margin-top: 2px; }
+
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    /* ==========================================================================
+       QUIZ ENGINE & FLASHCARDS
+       ========================================================================== */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--navy); background: var(--bg-subtle); }
+    .quiz-option.correct { background: var(--emerald-soft); border-color: var(--emerald); font-weight: 600; }
+    .quiz-option.wrong { background: var(--crimson-soft); border-color: var(--crimson); }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      max-width: 620px;
+      margin: 20px auto;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      border-color: var(--gold);
+      background: var(--bg-subtle);
+    }
+
+    /* Tables & Progress Bars */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .data-table th, .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #fff;
+      border-left: 4px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 500;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       RESPONSIVE & PRINT
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .main { padding: 20px 16px 50px; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--header-h);
+        z-index: 90;
+        box-shadow: var(--shadow-md);
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open { transform: translateX(0); width: var(--sidebar-w); padding: 16px 12px 32px; }
+      .brand-sub { display: none; }
+      .progress-pill span.hide-sm { display: none; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .article-actions, .tabs, .btn { display: none !important; }
+      .main { max-width: 100%; padding: 0; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY TOP HEADER -->
+  <header class="topbar">
+    <div class="brand-group">
+      <button class="icon-btn" id="toggleSidebarBtn" title="Toggle Navigation" aria-label="Toggle Navigation">☰</button>
+      <div class="brand-logo" id="homeLogoBtn">
+        <div class="brand-crest">B</div>
+        <div class="brand-text">
+          <span class="brand-title">Britannica Economics</span>
+          <span class="brand-sub">Scholarly Study &amp; Exam Encyclopedia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search 54 topics, formulas, curves, economists..." autocomplete="off" />
+      <span class="search-kbd">/</span>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="header-controls">
+      <div class="progress-pill" id="headerProgressBtn" title="View Study Analytics">
+        <span class="hide-sm">Mastery</span>
+        <strong id="headerMasteryPct">0%</strong>
+        <div class="progress-bar-mini"><div id="headerMasteryBar"></div></div>
+      </div>
+      <button class="icon-btn" id="themeToggleBtn" title="Switch Theme (Light / Sepia / Dark)">☀️ Light</button>
+    </div>
+  </header>
+
+  <!-- APP SHELL -->
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section-label">Workspace</div>
+      <button class="nav-btn active" data-view="encyclopedia"><span>📚 Encyclopedia</span><span class="nav-badge" id="navTotalTopics">54</span></button>
+      <button class="nav-btn" data-view="labs"><span>📊 Interactive Labs</span><span class="nav-badge">4</span></button>
+      <button class="nav-btn" data-view="quiz"><span>📝 Exam Simulator</span><span class="nav-badge">32</span></button>
+      <button class="nav-btn" data-view="flashcards"><span>🃏 Active Flashcards</span><span class="nav-badge">24</span></button>
+      <button class="nav-btn" data-view="cheatsheet"><span>📐 Formulas &amp; Curves</span></button>
+      <button class="nav-btn" data-view="analytics"><span>📈 Study Analytics</span></button>
+
+      <div class="sidebar-section-label" style="margin-top:12px;">Exam Track Filter</div>
+      <div class="exam-filter-row" id="examFilterRow">
+        <button class="chip active" data-exam="ALL">All</button>
+        <button class="chip" data-exam="UPSC">UPSC</button>
+        <button class="chip" data-exam="UGC-NET">UGC-NET</button>
+        <button class="chip" data-exam="AP/IB">AP/IB</button>
+        <button class="chip" data-exam="GRE">GRE</button>
+        <button class="chip" data-exam="BOOKMARKED">★ Saved</button>
+      </div>
+
+      <div class="sidebar-section-label">8 Economics Branches</div>
+      <div id="branchNavList"></div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="main" id="mainWorkspace"></main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. DATA LAYER: 8 BRANCHES & 54 AUTHORITATIVE ECONOMICS TOPICS
+       ========================================================================== */
+    const BRANCHES = [
+      { id: 'foundations', name: 'Foundations & Systems', icon: '🏛️', desc: 'Core principles of scarcity, choice, economic systems, behavioral and information economics.' },
+      { id: 'micro', name: 'Microeconomics', icon: '⚖️', desc: 'Demand, supply, elasticity, consumer & producer theory, market structures, and market failures.' },
+      { id: 'macro', name: 'Macroeconomics', icon: '🌐', desc: 'National income, inflation, unemployment, business cycles, IS-LM, AD-AS, and Phillips curve.' },
+      { id: 'money', name: 'Money & Banking', icon: '🏦', desc: 'Monetary aggregates, quantity theory, fractional reserve banking, central bank policy, and Basel III.' },
+      { id: 'public', name: 'Public Finance & Fiscal', icon: '📜', desc: 'Government budgets, deficits, crowding out, Laffer curve, taxation systems, and public debt.' },
+      { id: 'international', name: 'International Economics', icon: '🚢', desc: 'Trade theories, tariffs, Balance of Payments, exchange rates, PPP, and global institutions.' },
+      { id: 'development', name: 'Development & Econometrics', icon: '📈', desc: 'Growth models, inequality metrics (Gini/Lorenz), HDI, SDGs, and econometric regression.' },
+      { id: 'thought', name: 'History of Thought', icon: '🎓', desc: 'Evolution of economic doctrines from Adam Smith and Marx to Keynes, Friedman, Hayek, and Sen.' }
+    ];
+
+    const TOPICS = [
+      // --- BRANCH 1: FOUNDATIONS & ECONOMIC SYSTEMS (7) ---
+      {
+        id: 'scarcity-opportunity-cost',
+        branchId: 'foundations',
+        title: 'Scarcity, Choice & Opportunity Cost',
+        subtitle: 'The fundamental economic problem of unlimited wants versus limited resources.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Economics originates from scarcity: human desires for goods and services exceed the finite productive resources available to satisfy them. Because resources have alternative uses, every allocation decision entails a trade-off. Opportunity cost measures the value of the next-best forgone alternative when making a choice.',
+        concepts: [
+          'Explicit vs. Implicit Costs: Explicit costs involve direct monetary outlays (wages, rent), while implicit costs represent forgone earnings of self-owned resources (e.g., forgone salary of an entrepreneur).',
+          'Economic Profit vs. Accounting Profit: Accounting profit subtracts only explicit costs from total revenue; economic profit subtracts both explicit and implicit (opportunity) costs.',
+          'Sunk Costs: Past, irrecoverable expenditures that should be ignored in rational marginal decision-making.'
+        ],
+        formulas: [
+          { label: 'Opportunity Cost', expr: 'OC = Value of Next Best Alternative Forgone', note: 'Measured in physical units or monetary terms.' },
+          { label: 'Economic Profit', expr: 'π_econ = TR - (Explicit Costs + Implicit Costs)', note: 'Zero economic profit = Normal profit.' }
+        ],
+        examNotes: [
+          'Free goods (e.g., sunlight, ambient air) have zero opportunity cost; economic goods always carry a positive opportunity cost.',
+          'In UPSC/AP MCQs, watch out for "sunk cost fallacy" — rational agents optimize at the margin (MB = MC).'
+        ],
+        related: ['ppf', 'factors-production', 'behavioral-economics']
+      },
+      {
+        id: 'ppf',
+        branchId: 'foundations',
+        title: 'Production Possibilities Frontier (PPF)',
+        subtitle: 'Modeling productive efficiency, opportunity cost, and economic growth.',
+        examTags: ['AP/IB', 'UGC-NET', 'UPSC'],
+        overview: 'The Production Possibilities Frontier (PPF) or Transformation Curve illustrates the maximum combinations of two goods an economy can produce with fixed resources and technology. Points on the curve represent productive efficiency; points inside indicate underutilization (unemployment); points outside are currently unattainable.',
+        concepts: [
+          'Concave (Bowed-Out) Shape: Reflects the Law of Increasing Opportunity Cost—resources are specialized and not equally adaptable to all industries.',
+          'Linear PPF: Occurs only when resources are perfectly substitutable, yielding constant opportunity cost.',
+          'Outward Shift: Driven by technological innovation, capital accumulation, human capital growth, or discovery of new resources.'
+        ],
+        formulas: [
+          { label: 'Marginal Rate of Transformation (MRT)', expr: 'MRT = |ΔY / ΔX| = MC_X / MC_Y', note: 'Slope of the PPF at any point.' }
+        ],
+        examNotes: [
+          'Productive efficiency = any point ON the PPF; Allocative efficiency = the specific point on the PPF where Price = Marginal Cost (society’s preferred mix).',
+          'Trade allows an economy to consume OUTSIDE its domestic PPF.'
+        ],
+        related: ['scarcity-opportunity-cost', 'comparative-advantage', 'solow-harrod-domar']
+      },
+      {
+        id: 'factors-production',
+        branchId: 'foundations',
+        title: 'Factors of Production & Factor Rewards',
+        subtitle: 'Land, labor, capital, and entrepreneurship as the building blocks of output.',
+        examTags: ['UPSC', 'AP/IB'],
+        overview: 'Factors of production are the primary inputs combined in production processes to generate goods and services. Classical and modern economics classify them into four categories, each earning a distinct functional income reward in factor markets.',
+        concepts: [
+          'Land (Natural Resources): All gifts of nature; fixed in total supply; earns Economic Rent.',
+          'Labor: Human physical and mental effort; augmented by education/health (Human Capital); earns Wages.',
+          'Capital: Produced means of production (machinery, factories, software—not financial money); earns Interest.',
+          'Entrepreneurship: Risk-bearing, innovation, and coordination of other factors; earns Profit.'
+        ],
+        formulas: [
+          { label: 'Aggregate Production Function', expr: 'Y = A · F(K, L, H, N)', note: 'A = Total Factor Productivity (technology), K = Capital, L = Labor, H = Human Capital, N = Land.' }
+        ],
+        examNotes: [
+          'In economics, "Investment" strictly means addition to physical capital stock (buying machines/buildings), NOT buying stocks or bonds.',
+          'Quasi-rent (Alfred Marshall) refers to short-run surplus earned by man-made capital goods in fixed supply.'
+        ],
+        related: ['circular-flow', 'production-functions', 'solow-harrod-domar']
+      },
+      {
+        id: 'circular-flow',
+        branchId: 'foundations',
+        title: 'Circular Flow of Income & Output',
+        subtitle: 'Continuous movement of goods, factors, and money across economic sectors.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'The Circular Flow model maps how households, firms, government, and the foreign sector interact through product markets and factor markets. It demonstrates the fundamental macroeconomic identity: Total Production = Total Income = Total Expenditure.',
+        concepts: [
+          'Real Flow vs. Money Flow: Real flow moves factor services and goods/services; money flow moves factor payments and consumption spending in the opposite direction.',
+          'Leakages (Withdrawals): Savings (S), Taxes (T), and Imports (M) remove income from the domestic spending stream.',
+          'Injections: Investment (I), Government Spending (G), and Exports (X) add spending into the circular flow.'
+        ],
+        formulas: [
+          { label: 'Macroeconomic Equilibrium Condition', expr: 'S + T + M = I + G + X', note: 'Total Leakages = Total Injections.' }
+        ],
+        examNotes: [
+          'If Injections > Leakages, national income expands; if Leakages > Injections, national income contracts.',
+          'Transfer payments (pensions, scholarships) are excluded from GDP because no current production occurs.'
+        ],
+        related: ['national-income', 'keynesian-cross', 'factors-production']
+      },
+      {
+        id: 'economic-systems',
+        branchId: 'foundations',
+        title: 'Economic Systems: Capitalism, Socialism & Mixed',
+        subtitle: 'Institutional frameworks for answering What, How, and For Whom to produce.',
+        examTags: ['UPSC', 'AP/IB'],
+        overview: 'An economic system defines property rights, resource allocation mechanisms, and the role of the state. Modern economies sit along a spectrum between laissez-faire capitalism and centrally planned socialism, with most nations operating as mixed economies.',
+        concepts: [
+          'Capitalism (Market Economy): Private ownership of capital, price mechanism ("Invisible Hand"), profit motive, consumer sovereignty. Strengths: efficiency & innovation; Weaknesses: inequality & market failures.',
+          'Socialism (Command Economy): State/collective ownership of means of production, central planning authority, equity focus. Weaknesses: calculation problem (Hayek/Mises) and weak incentives.',
+          'Mixed Economy: Combines private enterprise with state regulation, public goods provision, and social safety nets (e.g., India, USA, Nordic model).'
+        ],
+        formulas: [
+          { label: 'Allocation Criterion', expr: 'Market: P = MC  |  Planned: Central Quota Targets', note: 'Price signals coordinate decentralized knowledge.' }
+        ],
+        examNotes: [
+          'India adopted a Mixed Economy model post-1947 (Industrial Policy Resolution 1948 & 1956), shifting toward market-oriented reforms in 1991 (LPG reforms).',
+          'Nordic countries are NOT socialist command economies; they are market economies with high progressive taxation and strong welfare states.'
+        ],
+        related: ['classical-school', 'marxism', 'market-failures']
+      },
+      {
+        id: 'behavioral-economics',
+        branchId: 'foundations',
+        title: 'Behavioral Economics, Biases & Nudges',
+        subtitle: 'Integrating psychology into economic decision-making beyond Homo Economicus.',
+        examTags: ['UPSC', 'GRE', 'UGC-NET'],
+        overview: 'Behavioral economics challenges the classical assumption of unbounded rationality. Pioneered by Herbert Simon, Daniel Kahneman, Amos Tversky, and Richard Thaler, it studies systematic cognitive biases, heuristics, and social preferences that shape real-world economic choices.',
+        concepts: [
+          'Prospect Theory & Loss Aversion: Losses loom roughly twice as large as equivalent gains; individuals are risk-averse over gains but risk-seeking over losses.',
+          'Bounded Rationality (Herbert Simon): Agents "satisfice" rather than optimize due to cognitive and informational limits.',
+          'Nudge Theory (Thaler & Sunstein): Choice architecture (e.g., opt-out pension enrollment) steers behavior predictably without forbidding options or changing economic incentives.'
+        ],
+        formulas: [
+          { label: 'Hyperbolic Discounting', expr: 'V(t) = A / (1 + k·t)', note: 'Explains present bias and procrastination compared to exponential discounting.' }
+        ],
+        examNotes: [
+          'India’s Economic Survey 2018-19 dedicated a landmark chapter to Behavioral Economics ("Nudge" in Swachh Bharat & Beti Bachao).',
+          'Key Nobel Laureates: Daniel Kahneman (2002) and Richard Thaler (2017).'
+        ],
+        related: ['scarcity-opportunity-cost', 'consumer-theory', 'information-economics']
+      },
+      {
+        id: 'information-economics',
+        branchId: 'foundations',
+        title: 'Information Economics: Adverse Selection & Moral Hazard',
+        subtitle: 'Market failures arising from asymmetric information between buyers and sellers.',
+        examTags: ['UGC-NET', 'GRE', 'UPSC'],
+        overview: 'When one party to a transaction possesses superior information compared to the other, markets can unravel or fail to clear efficiently. George Akerlof, Michael Spence, and Joseph Stiglitz won the 2001 Nobel Prize for analyzing markets with asymmetric information.',
+        concepts: [
+          'Adverse Selection (Hidden Information): Occurs BEFORE a transaction. Example: Akerlof’s "Market for Lemons" where bad used cars drive out good ones, or high-risk individuals disproportionately buying health insurance.',
+          'Moral Hazard (Hidden Action): Occurs AFTER a transaction. Example: Insured drivers taking greater risks, or "Too Big to Fail" banks making reckless bets.',
+          'Market Solutions: Signaling (Spence—education credentials, warranties) by the informed party; Screening (deductibles, credit scores) by the uninformed party.'
+        ],
+        formulas: [
+          { label: 'Expected Value under Uncertainty', expr: 'E[V] = p·V_high + (1 - p)·V_low', note: 'Buyers bid only the average expected value, pushing high-quality sellers out.' }
+        ],
+        examNotes: [
+          'Distinguish clearly: Adverse Selection = pre-contractual; Moral Hazard = post-contractual.',
+          'Principal-Agent Problem arises when an agent (manager) acts in self-interest rather than the principal’s (shareholder’s) interest.'
+        ],
+        related: ['market-failures', 'behavioral-economics', 'basel-norms']
+      },
+
+      // --- BRANCH 2: MICROECONOMICS (10) ---
+      {
+        id: 'demand-supply',
+        branchId: 'micro',
+        title: 'Law of Demand, Law of Supply & Market Shifts',
+        subtitle: 'Price-quantity relationships and determinants of market curves.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'The Law of Demand states that, ceteris paribus (all else equal), quantity demanded falls as price rises due to the substitution and income effects. The Law of Supply states that quantity supplied rises with price due to higher profit incentives and rising marginal costs.',
+        concepts: [
+          'Movement Along vs. Shift of Curve: A change in the good’s own price causes a movement along the curve; changes in income, tastes, prices of related goods, expectations, or input costs shift the entire curve.',
+          'Exceptions to Law of Demand: Giffen Goods (strongly inferior staple goods where negative income effect outweighs substitution effect) and Veblen Goods (status/conspicuous consumption goods).',
+          'Substitutes vs. Complements: Rise in price of coffee increases demand for tea (substitute) and decreases demand for sugar (complement).'
+        ],
+        formulas: [
+          { label: 'Linear Demand & Supply', expr: 'Qd = a - bP   |   Qs = c + dP', note: 'Slope b > 0, d > 0.' }
+        ],
+        examNotes: [
+          'All Giffen goods are inferior goods, but NOT all inferior goods are Giffen goods.',
+          'Supply curve of a perfectly competitive firm in the short run is its Marginal Cost curve above minimum Average Variable Cost (AVC).'
+        ],
+        related: ['market-equilibrium', 'elasticity', 'consumer-theory']
+      },
+      {
+        id: 'market-equilibrium',
+        branchId: 'micro',
+        title: 'Price Discovery, Market Equilibrium & Controls',
+        subtitle: 'Equilibrium surplus, price ceilings, price floors, and deadweight loss.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Market equilibrium occurs at the price (P*) where quantity demanded equals quantity supplied, clearing the market with zero excess demand or supply. At equilibrium, total economic surplus (Consumer Surplus + Producer Surplus) is maximized.',
+        concepts: [
+          'Consumer Surplus (CS): Area below the demand curve and above market price; measures net benefit to buyers.',
+          'Producer Surplus (PS): Area above the supply curve and below market price; measures net benefit to sellers.',
+          'Price Ceiling (Maximum Price): Binding only when set BELOW P* (e.g., rent control); creates shortages, black markets, and Deadweight Loss (DWL).',
+          'Price Floor (Minimum Price): Binding only when set ABOVE P* (e.g., Minimum Support Price / MSP, minimum wage); creates surpluses.'
+        ],
+        formulas: [
+          { label: 'Deadweight Loss (Tax/Control Triangle)', expr: 'DWL = ½ · ΔP · ΔQ', note: 'Lost total surplus from reduced trade volume.' }
+        ],
+        examNotes: [
+          'Tax incidence depends on relative elasticities, NOT on who is legally taxed: the MORE inelastic side bears the greater share of the tax burden.',
+          'Use the Interactive Supply & Demand Lab in this app to visualize CS, PS, and DWL.'
+        ],
+        related: ['demand-supply', 'elasticity', 'market-failures']
+      },
+      {
+        id: 'elasticity',
+        branchId: 'micro',
+        title: 'Elasticity: Price, Income & Cross-Price',
+        subtitle: 'Measuring responsiveness of quantity demanded and supplied to economic variables.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Elasticity quantifies the percentage change in one variable resulting from a 1% change in another. It is unit-free and essential for pricing strategy, tax incidence analysis, and trade policy.',
+        concepts: [
+          'Price Elasticity of Demand (PED): |Ed| > 1 Elastic (luxuries, many substitutes); |Ed| < 1 Inelastic (necessities, salt, insulin); |Ed| = 1 Unit Elastic.',
+          'Total Revenue Test: If demand is inelastic, raising price increases Total Revenue; if elastic, raising price decreases Total Revenue.',
+          'Income Elasticity (YED): Positive for Normal goods (>1 for Luxuries, 0–1 for Necessities); Negative for Inferior goods.',
+          'Cross-Price Elasticity (XED): Positive for Substitutes; Negative for Complements; Zero for unrelated goods.'
+        ],
+        formulas: [
+          { label: 'Point Price Elasticity', expr: 'Ed = (dQ / dP) · (P / Q)', note: 'Midpoint formula avoids base-point bias.' },
+          { label: 'Cross-Price Elasticity', expr: 'Exy = (%ΔQx) / (%ΔPy)', note: 'Sign reveals substitute (+) or complement (-).' }
+        ],
+        examNotes: [
+          'Along a downward-sloping straight-line demand curve, slope is constant, but elasticity varies from ∞ (top intercept) to 1 (midpoint) to 0 (bottom intercept).',
+          'Engel’s Law: As household income rises, the proportion of income spent on food falls (YED for food < 1).'
+        ],
+        related: ['demand-supply', 'market-equilibrium', 'monopoly']
+      },
+      {
+        id: 'consumer-theory',
+        branchId: 'micro',
+        title: 'Consumer Theory: Utility & Indifference Curves',
+        subtitle: 'Cardinal utility, ordinal preferences, budget constraints, and Slutsky decomposition.',
+        examTags: ['UGC-NET', 'AP/IB', 'GRE'],
+        overview: 'Consumer theory models how rational households allocate finite income across goods to maximize satisfaction (utility). It evolved from Alfred Marshall’s cardinal utility approach to Hicks-Allen’s ordinal Indifference Curve analysis and Samuelson’s Revealed Preference.',
+        concepts: [
+          'Law of Diminishing Marginal Utility (Gossen’s First Law): Each additional unit consumed yields less extra utility than the previous unit.',
+          'Indifference Curve Properties: Downward sloping, convex to the origin (diminishing MRS), never intersect, higher curves represent higher utility.',
+          'Consumer Equilibrium: Achieved where the Budget Line is tangent to the highest attainable Indifference Curve (MRS_xy = Px / Py).'
+        ],
+        formulas: [
+          { label: 'Equi-Marginal Principle', expr: 'MUx / Px = MUy / Py = λ', note: 'Marginal utility per dollar is equalized across all goods.' },
+          { label: 'Budget Constraint', expr: 'Px·X + Py·Y = M', note: 'Slope of budget line = -Px / Py.' }
+        ],
+        examNotes: [
+          'Perfect Substitutes have linear (straight-line) indifference curves; Perfect Complements have L-shaped (Leontief) indifference curves.',
+          'Hicksian decomposition holds utility constant; Slutsky decomposition holds purchasing power constant.'
+        ],
+        related: ['demand-supply', 'elasticity', 'neoclassical-school']
+      },
+      {
+        id: 'production-functions',
+        branchId: 'micro',
+        title: 'Production Functions & Diminishing Marginal Returns',
+        subtitle: 'Short-run factor productivity and long-run returns to scale.',
+        examTags: ['UGC-NET', 'AP/IB', 'UPSC'],
+        overview: 'A production function expresses the technical relationship between physical inputs and maximum attainable output. In the short run, at least one factor (usually capital) is fixed; in the long run, all factors are variable.',
+        concepts: [
+          'Law of Variable Proportions (Short Run): Adding variable labor to fixed capital yields Stage I (Increasing Returns), Stage II (Diminishing Returns—rational stage of production), and Stage III (Negative Marginal Product).',
+          'Isoquants & Isocosts: Producer analogues of indifference curves and budget lines; cost minimization occurs where MRTS = w / r.',
+          'Returns to Scale (Long Run): Increasing (IRS), Constant (CRS), or Decreasing (DRS) when all inputs are scaled proportionally.'
+        ],
+        formulas: [
+          { label: 'Cobb-Douglas Production Function', expr: 'Q = A · K^α · L^β', note: 'α + β = 1 (CRS), > 1 (IRS), < 1 (DRS).' },
+          { label: 'Producer Equilibrium', expr: 'MP_L / w = MP_K / r', note: 'Slope of isoquant (MRTS) = Slope of isocost.' }
+        ],
+        examNotes: [
+          'When Marginal Product (MP) > Average Product (AP), AP is rising; MP intersects AP at AP’s maximum.',
+          'When Total Product (TP) is at its maximum, MP = 0.'
+        ],
+        related: ['cost-curves', 'factors-production', 'solow-harrod-domar']
+      },
+      {
+        id: 'cost-curves',
+        branchId: 'micro',
+        title: 'Short-Run & Long-Run Cost Curves',
+        subtitle: 'Fixed, variable, marginal costs, envelope curve, and economies of scale.',
+        examTags: ['AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Cost functions translate physical production relationships into monetary expenses. Understanding the geometry of Average Total Cost (ATC), Average Variable Cost (AVC), and Marginal Cost (MC) is crucial for analyzing firm supply and shutdown decisions.',
+        concepts: [
+          'Short-Run Geometry: AFC declines continuously (rectangular hyperbola); AVC, ATC, and MC are U-shaped due to diminishing returns. MC cuts both AVC and ATC at their minimum points.',
+          'Long-Run Average Cost (LRAC): The "Envelope Curve" tangent to all short-run ATC curves. Its downward slope reflects Economies of Scale; its upward slope reflects Diseconomies of Scale.',
+          'Shutdown Point vs. Break-Even Point: In the short run, a firm shuts down if P < min AVC; it breaks even at P = min ATC.'
+        ],
+        formulas: [
+          { label: 'Total & Marginal Cost', expr: 'TC = TFC + TVC   |   MC = d(TC)/dQ = d(TVC)/dQ', note: 'Fixed costs do NOT affect Marginal Cost.' }
+        ],
+        examNotes: [
+          'The vertical gap between ATC and AVC equals AFC, which shrinks as output increases.',
+          'Minimum Efficient Scale (MES) is the lowest output level at which LRAC reaches its minimum.'
+        ],
+        related: ['production-functions', 'perfect-competition', 'monopoly']
+      },
+      {
+        id: 'perfect-competition',
+        branchId: 'micro',
+        title: 'Perfect Competition & Economic Efficiency',
+        subtitle: 'Price-taking firms, zero long-run economic profit, and Pareto optimality.',
+        examTags: ['AP/IB', 'UGC-NET', 'UPSC'],
+        overview: 'Perfect competition is an idealized market benchmark featuring many small buyers and sellers, homogeneous products, perfect information, and free entry and exit. Every firm is a price taker facing a perfectly elastic (horizontal) demand curve.',
+        concepts: [
+          'Profit Maximization: Firm produces where P = MR = MC (with MC rising).',
+          'Long-Run Equilibrium: Free entry eliminates supernormal profits and free exit eliminates losses, forcing P = MR = MC = min LRAC (Zero Economic Profit).',
+          'Dual Efficiency: Achieves both Productive Efficiency (P = min ATC) and Allocative Efficiency (P = MC).'
+        ],
+        formulas: [
+          { label: 'Long-Run Competitive Equilibrium', expr: 'P = AR = MR = SMC = LMC = min SAC = min LAC', note: 'Firms earn normal profit only.' }
+        ],
+        examNotes: [
+          'Even though economic profit is zero in the long run, firms stay in business because they cover all opportunity costs (earning normal accounting profit).',
+          'Agricultural commodity markets and forex markets approximate perfect competition.'
+        ],
+        related: ['cost-curves', 'monopoly', 'market-equilibrium']
+      },
+      {
+        id: 'monopoly',
+        branchId: 'micro',
+        title: 'Monopoly & Price Discrimination',
+        subtitle: 'Single-seller market power, deadweight loss, and Lerner Index.',
+        examTags: ['AP/IB', 'UGC-NET', 'UPSC', 'GRE'],
+        overview: 'A monopoly exists when a single firm dominates a market with high barriers to entry (patents, natural monopoly economies of scale, resource control) and no close substitutes. Facing the downward-sloping market demand curve, a monopolist restricts output and charges a price above Marginal Cost.',
+        concepts: [
+          'MR Lies Below Demand: To sell an extra unit, a single-price monopolist must lower price on all units, so MR < P (for linear demand, MR has twice the slope of Demand).',
+          'Price Discrimination: First-degree (perfect—captures entire CS), Second-degree (bulk discounts/tiers), Third-degree (market segmentation by elasticity, e.g., student/senior discounts).',
+          'Natural Monopoly: Single firm supplies the entire market at lower LRAC than multiple firms (utilities, railways); typically regulated via P = MC or P = AC.'
+        ],
+        formulas: [
+          { label: 'Lerner Index of Monopoly Power', expr: 'L = (P - MC) / P = -1 / Ed', note: 'Ranges from 0 (perfect competition) to 1; monopolist always operates on the elastic portion (|Ed| > 1).' }
+        ],
+        examNotes: [
+          'A monopolist has NO unique supply curve because output depends on the shape of the demand curve.',
+          'Under First-Degree Price Discrimination, Deadweight Loss is ZERO, but Consumer Surplus is completely transferred to the monopolist.'
+        ],
+        related: ['perfect-competition', 'oligopoly-game-theory', 'elasticity']
+      },
+      {
+        id: 'oligopoly-game-theory',
+        branchId: 'micro',
+        title: 'Monopolistic Competition, Oligopoly & Game Theory',
+        subtitle: 'Product differentiation, strategic interdependence, Nash Equilibrium, and cartels.',
+        examTags: ['UGC-NET', 'AP/IB', 'GRE', 'UPSC'],
+        overview: 'Most real-world industries operate between perfect competition and monopoly. Monopolistic competition features many firms selling differentiated products with excess capacity. Oligopoly features a few large interdependent firms whose strategic rivalry is analyzed using Game Theory.',
+        concepts: [
+          'Monopolistic Competition (Chamberlin): Free entry yields zero long-run profit, but firms produce below min ATC (Excess Capacity) and spend heavily on branding.',
+          'Oligopoly Models: Sweezy’s Kinked Demand Curve (price rigidity), Cournot (quantity competition), Bertrand (price competition), Stackelberg (leader-follower).',
+          'Game Theory & Nash Equilibrium: A strategy profile where no player can improve their payoff by unilaterally deviating. Illustrated by the Prisoner’s Dilemma, which explains why cartels (like OPEC) face strong incentives to cheat.'
+        ],
+        formulas: [
+          { label: 'Herfindahl-Hirschman Index (HHI)', expr: 'HHI = Σ (s_i)²', note: 'Sum of squared market shares; HHI > 2500 signals high concentration.' }
+        ],
+        examNotes: [
+          'A Dominant Strategy is optimal regardless of what rivals do; every dominant strategy equilibrium is a Nash Equilibrium, but not vice versa.',
+          'Bertrand competition with homogeneous goods drives P = MC even with just 2 firms (Bertrand Paradox).'
+        ],
+        related: ['monopoly', 'perfect-competition', 'market-failures']
+      },
+      {
+        id: 'market-failures',
+        branchId: 'micro',
+        title: 'Market Failures, Externalities, Public Goods & Coase Theorem',
+        subtitle: 'When free markets fail to achieve Pareto efficiency and how policy corrects them.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Market failure occurs when decentralized market allocation fails to maximize social welfare. Primary causes include externalities, public goods, market power, and asymmetric information.',
+        concepts: [
+          'Externalities: Uncompensated third-party spillovers. Negative externalities (pollution) cause overproduction (MSC > MPC); Positive externalities (vaccines, education) cause underproduction (MSB > MPB). Corrected via Pigouvian taxes/subsidies.',
+          'Public Goods: Non-excludable and Non-rivalrous (national defense, lighthouses). Suffer from the Free-Rider Problem.',
+          'Common Resources (Tragedy of the Commons): Rivalrous but Non-excludable (fisheries, groundwater)—prone to overexploitation.',
+          'Coase Theorem: If property rights are clearly defined and transaction costs are zero, private bargaining will achieve an efficient outcome regardless of initial rights allocation.'
+        ],
+        formulas: [
+          { label: 'Pigouvian Tax', expr: 'Tax = Marginal External Cost (at Q_optimal)', note: 'Internalizes the externality so MPC + Tax = MSC.' }
+        ],
+        examNotes: [
+          'Club goods (Netflix, toll roads) are Excludable but Non-rivalrous.',
+          'Cap-and-Trade (carbon permits) fixes quantity of pollution; Pigouvian Carbon Tax fixes the price of pollution.'
+        ],
+        related: ['information-economics', 'market-equilibrium', 'economic-systems']
+      },
+
+      // --- BRANCH 3: MACROECONOMICS (9) ---
+      {
+        id: 'national-income',
+        branchId: 'macro',
+        title: 'National Income Accounting: GDP, GNP & Real vs. Nominal',
+        subtitle: 'Measuring aggregate economic activity, output, and living standards.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Gross Domestic Product (GDP) is the total market value of all final goods and services produced within a country’s domestic territory during a specific period. It can be measured identically via the Expenditure, Income, or Value-Added (Production) methods.',
+        concepts: [
+          'GDP vs. GNP: GNP = GDP + Net Factor Income from Abroad (NFIA). GDP is territorial; GNP is national.',
+          'Gross vs. Net: Subtracting Depreciation (Consumption of Fixed Capital) converts Gross to Net (NNP = GNP - Depreciation).',
+          'Real vs. Nominal GDP: Nominal GDP uses current prices; Real GDP uses constant base-year prices to isolate actual volume growth.',
+          'Factor Cost vs. Market Price: Market Price = Factor Cost + Indirect Taxes - Subsidies.'
+        ],
+        formulas: [
+          { label: 'Expenditure Method', expr: 'GDP = C + I + G + (X - M)', note: 'Consumption + Investment + Govt Spending + Net Exports.' },
+          { label: 'GDP Deflator', expr: 'GDP Deflator = (Nominal GDP / Real GDP) × 100', note: 'Broadest measure of economy-wide inflation.' }
+        ],
+        examNotes: [
+          'Net National Product at Factor Cost (NNP_FC) is strictly defined as "National Income".',
+          'GDP excludes intermediate goods (to avoid double counting), secondhand sales, non-market household work, and underground economy.'
+        ],
+        related: ['circular-flow', 'inflation-deflation', 'hdi-sdgs']
+      },
+      {
+        id: 'inflation-deflation',
+        branchId: 'macro',
+        title: 'Inflation & Deflation: CPI, WPI, Demand-Pull & Cost-Push',
+        subtitle: 'Sustained changes in the general price level and their measurement.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Inflation is a sustained rise in the general price level, eroding the purchasing power of money. Deflation is a sustained fall in prices, which can trigger a debt-deflation spiral as consumers delay spending and real debt burdens surge.',
+        concepts: [
+          'Demand-Pull Inflation: "Too much money chasing too few goods"—caused by excess AD (fiscal/monetary stimulus).',
+          'Cost-Push Inflation: Driven by rising input costs (oil shocks, wage spirals, supply chain disruptions).',
+          'Headline vs. Core Inflation: Core inflation strips out volatile food and energy prices to capture underlying trend inflation.',
+          'CPI vs. WPI: CPI measures retail prices paid by consumers (includes services); WPI measures bulk wholesale prices (goods only). RBI targets CPI (4% ± 2%).'
+        ],
+        formulas: [
+          { label: 'Fisher Equation', expr: 'r ≈ i - π', note: 'Real interest rate ≈ Nominal interest rate minus Inflation rate.' }
+        ],
+        examNotes: [
+          'Unexpected inflation redistributes wealth from creditors (lenders) to debtors (borrowers) and hurts fixed-income earners.',
+          'Disinflation = slowing rate of inflation (still positive); Deflation = negative inflation rate.'
+        ],
+        related: ['stagflation', 'phillips-curve', 'quantity-theory']
+      },
+      {
+        id: 'stagflation',
+        branchId: 'macro',
+        title: 'Stagflation & Supply-Side Shocks',
+        subtitle: 'The simultaneous occurrence of stagnant growth, high unemployment, and high inflation.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Stagflation ("stagnation + inflation") shattered the simple 1960s Keynesian belief in a stable inverse trade-off between inflation and unemployment. Famously triggered by the 1973 and 1979 OPEC oil embargoes, it poses a severe policy dilemma.',
+        concepts: [
+          'Mechanism: An adverse supply shock shifts Short-Run Aggregate Supply (SRAS) leftward, simultaneously raising the price level and reducing real GDP.',
+          'Policy Dilemma: Expansionary monetary/fiscal policy fights unemployment but worsens inflation; contractionary policy fights inflation but deepens recession.',
+          'Resolution: Requires supply-side structural reforms (productivity boosts, deregulation, energy diversification) alongside credible inflation-anchoring monetary policy.'
+        ],
+        formulas: [
+          { label: 'Misery Index (Arthur Okun)', expr: 'Misery Index = Unemployment Rate (%) + Inflation Rate (%)', note: 'Spikes sharply during stagflationary episodes.' }
+        ],
+        examNotes: [
+          'In AD-AS diagrams, stagflation is ALWAYS represented by a leftward shift of the SRAS curve.',
+          'Paul Volcker broke 1970s US stagflation by raising interest rates aggressively to re-anchor inflation expectations.'
+        ],
+        related: ['inflation-deflation', 'ad-as', 'phillips-curve']
+      },
+      {
+        id: 'unemployment',
+        branchId: 'macro',
+        title: 'Unemployment Types & Natural Rate (NAIRU)',
+        subtitle: 'Labor market dynamics, disguised unemployment, and Okun’s Law.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Unemployment measures individuals in the labor force who are actively seeking work but unable to find employment. Even in a booming economy, unemployment never reaches zero due to labor market frictions and structural shifts.',
+        concepts: [
+          'Frictional Unemployment: Short-term transitional unemployment between jobs or for new graduates.',
+          'Structural Unemployment: Skills or geographic mismatch caused by technological change or globalization.',
+          'Cyclical Unemployment: Caused by downturns in the business cycle (deficient Aggregate Demand).',
+          'Disguised Unemployment: Common in developing agriculture—marginal productivity of extra workers is zero (removing them does not reduce output).'
+        ],
+        formulas: [
+          { label: 'Unemployment Rate', expr: 'u = (Unemployed / Labor Force) × 100', note: 'Discouraged workers are excluded from the Labor Force.' },
+          { label: 'Okun’s Law', expr: 'ΔY / Y ≈ -2 × Δu', note: 'A 1% rise in cyclical unemployment corresponds to ~2% drop in GDP below potential.' }
+        ],
+        examNotes: [
+          'Natural Rate of Unemployment (NRU) = Frictional + Structural unemployment (Cyclical = 0).',
+          'NAIRU = Non-Accelerating Inflation Rate of Unemployment.'
+        ],
+        related: ['phillips-curve', 'business-cycles', 'stagflation']
+      },
+      {
+        id: 'business-cycles',
+        branchId: 'macro',
+        title: 'Business Cycles & Economic Indicators',
+        subtitle: 'Recurrent fluctuations in aggregate output, employment, and investment.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Business cycles are economy-wide fluctuations in real GDP around its long-term growth trend. They consist of four phases: Expansion, Peak, Contraction (Recession), and Trough.',
+        concepts: [
+          'Recession vs. Depression: A technical recession is commonly defined as two consecutive quarters of negative real GDP growth; a depression is a prolonged, severe contraction.',
+          'Leading Indicators: Predict future turns (stock indices, PMI, building permits, yield curve inversion).',
+          'Coincident & Lagging Indicators: Industrial production & GDP are coincident; unemployment rate & CPI are lagging.'
+        ],
+        formulas: [
+          { label: 'Output Gap', expr: 'Output Gap = [(Y_actual - Y_potential) / Y_potential] × 100', note: 'Positive = Inflationary gap; Negative = Recessionary gap.' }
+        ],
+        examNotes: [
+          'Inverted Yield Curve (short-term bond yields > long-term yields) is historically one of the strongest leading indicators of a recession.',
+          'Automatic stabilizers (progressive taxes, unemployment benefits) dampen business cycles without new legislation.'
+        ],
+        related: ['unemployment', 'keynesian-cross', 'ad-as']
+      },
+      {
+        id: 'keynesian-cross',
+        branchId: 'macro',
+        title: 'Keynesian Cross & Fiscal Multiplier',
+        subtitle: 'Aggregate expenditure equilibrium and amplified effects of fiscal policy.',
+        examTags: ['AP/IB', 'UGC-NET', 'UPSC', 'GRE'],
+        overview: 'Developed from John Maynard Keynes’s General Theory (1936), the Keynesian Cross shows how short-run equilibrium output (Y) is determined by Aggregate Planned Expenditure (AE = C + I + G + NX). An autonomous increase in spending triggers iterative rounds of income and consumption, magnifying the final GDP impact.',
+        concepts: [
+          'Marginal Propensity to Consume (MPC): Fraction of an additional dollar of disposable income spent on consumption (0 < MPC < 1). MPC + MPS = 1.',
+          'Spending Multiplier: Larger than the Tax Multiplier because government spending enters the circular flow directly, whereas part of a tax cut is saved.',
+          'Balanced Budget Multiplier: If ΔG = ΔT, the net multiplier equals exactly 1 in a simple closed economy.'
+        ],
+        formulas: [
+          { label: 'Government Spending Multiplier', expr: 'k_G = 1 / (1 - MPC) = 1 / MPS', note: 'With taxes & imports: k = 1 / [1 - MPC(1-t) + m].' },
+          { label: 'Tax Multiplier', expr: 'k_T = -MPC / (1 - MPC)', note: 'Always smaller in magnitude than k_G by 1.' }
+        ],
+        examNotes: [
+          'Paradox of Thrift: If everyone tries to save more during a recession, aggregate demand falls, reducing total income and potentially leaving total savings unchanged or lower.',
+          'Test the iterative spending rounds in our Interactive Multiplier Lab!'
+        ],
+        related: ['is-lm', 'keynesian-school', 'crowding-out']
+      },
+      {
+        id: 'is-lm',
+        branchId: 'macro',
+        title: 'IS-LM Model (Goods & Money Market Equilibrium)',
+        subtitle: 'Hicks-Hansen synthesis linking real interest rates and national output.',
+        examTags: ['UGC-NET', 'GRE', 'UPSC'],
+        overview: 'Formulated by John Hicks and Alvin Hansen, the IS-LM model integrates the goods market (Investment-Saving, IS) and the money market (Liquidity preference-Money supply, LM) to jointly determine short-run equilibrium interest rate (r*) and output (Y*).',
+        concepts: [
+          'IS Curve (Downward Sloping): Lower interest rates stimulate investment (I), raising equilibrium output (Y). Shifted right by expansionary fiscal policy (↑G or ↓T).',
+          'LM Curve (Upward Sloping): Higher output increases transaction demand for money, pushing up interest rates (r) for a fixed money supply. Shifted right by expansionary monetary policy (↑M).',
+          'Policy Effectiveness: Fiscal policy is most effective when LM is flat (Liquidity Trap); Monetary policy is most effective when IS is flat and LM is steep (Classical range).'
+        ],
+        formulas: [
+          { label: 'IS Equation', expr: 'Y = C(Y - T) + I(r) + G', note: 'Goods market equilibrium.' },
+          { label: 'LM Equation', expr: 'M / P = L(r, Y)', note: 'Real money supply = Real money demand.' }
+        ],
+        examNotes: [
+          'Expansionary fiscal policy shifts IS right → raises Y AND raises r → partially crowds out private investment.',
+          'Explore live curve shifts in our Interactive IS-LM Simulator Lab!'
+        ],
+        related: ['keynesian-cross', 'crowding-out', 'mundell-fleming']
+      },
+      {
+        id: 'ad-as',
+        branchId: 'macro',
+        title: 'Aggregate Demand – Aggregate Supply (AD-AS)',
+        subtitle: 'General equilibrium of price level and real GDP across short and long runs.',
+        examTags: ['AP/IB', 'UGC-NET', 'UPSC'],
+        overview: 'The AD-AS framework extends IS-LM by allowing the general price level (P) to vary. It explains both short-run fluctuations (business cycles) and long-run neutrality of money.',
+        concepts: [
+          'Downward-Sloping AD: Explained by the Wealth (Pigou) Effect, Interest Rate (Keynes) Effect, and Exchange Rate (Mundell-Fleming) Effect.',
+          'Upward-Sloping SRAS: Due to sticky nominal wages, sticky prices (menu costs), and misperceptions in the short run.',
+          'Vertical LRAS: At Potential GDP (Y_p), determined solely by labor, capital, and technology—independent of the price level.'
+        ],
+        formulas: [
+          { label: 'Short-Run Supply Equation', expr: 'Y = Y_p + α(P - P_e)', note: 'Output deviates from potential when actual price differs from expected price.' }
+        ],
+        examNotes: [
+          'In the long run, expansionary monetary policy shifts AD right, raising prices only while real GDP returns to Y_p (Long-Run Monetary Neutrality).',
+          'Rightward shift of LRAS represents genuine long-run economic growth.'
+        ],
+        related: ['stagflation', 'is-lm', 'phillips-curve']
+      },
+      {
+        id: 'phillips-curve',
+        branchId: 'macro',
+        title: 'Phillips Curve & Rational Expectations',
+        subtitle: 'The evolving relationship between inflation and unemployment.',
+        examTags: ['UGC-NET', 'AP/IB', 'GRE', 'UPSC'],
+        overview: 'A.W. Phillips (1958) observed an empirical inverse relationship between wage inflation and unemployment in the UK. Later, Milton Friedman and Edmund Phelps demonstrated that this trade-off holds only in the short run; in the long run, the Phillips Curve is vertical at the Natural Rate of Unemployment.',
+        concepts: [
+          'Short-Run Phillips Curve (SRPC): Downward sloping for a given expected inflation rate (π_e). Shifts upward when inflation expectations rise or during supply shocks.',
+          'Long-Run Phillips Curve (LRPC): Vertical at NAIRU—no permanent trade-off between inflation and unemployment.',
+          'Rational Expectations (Lucas, Sargent): Agents use all available information; anticipated monetary policy has NO real output effect even in the short run (Policy Ineffectiveness Proposition).'
+        ],
+        formulas: [
+          { label: 'Expectations-Augmented Phillips Curve', expr: 'π = π_e - β(u - u*) + ε', note: 'u* = Natural Rate; ε = Supply shock.' }
+        ],
+        examNotes: [
+          'Sacrifice Ratio = percentage points of annual GDP lost to reduce inflation by 1 percentage point.',
+          'Lucas Critique: Econometric models based on historical relationships fail when policy regimes change because people adapt their expectations.'
+        ],
+        related: ['inflation-deflation', 'unemployment', 'monetarism-austrian']
+      },
+
+      // --- BRANCH 4: MONEY, BANKING & MONETARY POLICY (6) ---
+      {
+        id: 'money-supply',
+        branchId: 'money',
+        title: 'Functions of Money & Monetary Aggregates (M0–M3)',
+        subtitle: 'Medium of exchange, store of value, and liquidity hierarchy.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Money eliminates the "double coincidence of wants" required in barter economies. Modern fiat money has no intrinsic value and is backed by legal tender laws and central bank credibility. Central banks measure money supply across aggregates ranked by liquidity.',
+        concepts: [
+          'Four Functions: Medium of Exchange, Unit of Account, Store of Value, and Standard of Deferred Payment.',
+          'M0 (Reserve / High-Powered Money): Currency in circulation + Bankers’ deposits with Central Bank.',
+          'M1 (Narrow Money): Currency with public + Demand deposits (most liquid).',
+          'M3 (Broad Money): M1 + Time deposits (Fixed Deposits) with commercial banks—most widely tracked aggregate in India.'
+        ],
+        formulas: [
+          { label: 'Money Supply Identity', expr: 'M3 = M1 + Net Time Deposits of Banks', note: 'Liquidity order: M1 > M2 > M3 > M4.' }
+        ],
+        examNotes: [
+          'In UPSC Prelims, remember: M1 is the most liquid measure; M3 is called "Aggregate Monetary Resources" (Broad Money).',
+          'High-Powered Money (M0) is the monetary base controlled directly by the Central Bank.'
+        ],
+        related: ['money-multiplier', 'quantity-theory', 'central-banking-tools']
+      },
+      {
+        id: 'quantity-theory',
+        branchId: 'money',
+        title: 'Quantity Theory of Money (MV = PY)',
+        subtitle: 'Classical link between money supply growth and long-run inflation.',
+        examTags: ['AP/IB', 'UGC-NET', 'GRE', 'UPSC'],
+        overview: 'Formalized by Irving Fisher, the Equation of Exchange (MV = PY) is an accounting identity linking Money Supply (M), Velocity of Circulation (V), Price Level (P), and Real Output (Y). Assuming V is stable and Y is fixed at full employment in the long run, changes in M cause proportional changes in P.',
+        concepts: [
+          'Classical Dichotomy: Real variables (output, employment) are determined by real factors, while nominal variables (prices, nominal wages) are determined by money supply.',
+          'Cambridge Cash-Balance Approach (Marshall/Pigou): M = kPY, shifting focus to money demand (k = fraction of income held as cash).',
+          'Monetarist Restatement (Milton Friedman): "Inflation is always and everywhere a monetary phenomenon."'
+        ],
+        formulas: [
+          { label: 'Fisher Equation of Exchange', expr: 'M · V = P · Y', note: 'In growth rates: %ΔM + %ΔV ≈ π + %ΔY.' }
+        ],
+        examNotes: [
+          'If money supply grows by 8%, velocity is constant, and real GDP grows by 5%, inflation will be approximately 3%.',
+          'Velocity (V) is NOT always constant—during crises or liquidity traps, V drops sharply.'
+        ],
+        related: ['money-supply', 'inflation-deflation', 'monetarism-austrian']
+      },
+      {
+        id: 'money-multiplier',
+        branchId: 'money',
+        title: 'Fractional Reserve Banking & Money Multiplier',
+        subtitle: 'How commercial banks create credit and expand the broad money supply.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Under fractional reserve banking, commercial banks hold only a fraction of customer deposits as reserves and lend out the remainder. Because loans are re-deposited in the banking system, an initial injection of reserves creates a multiplied expansion of deposits and money supply.',
+        concepts: [
+          'Simple Money Multiplier: Assumes zero cash leakage (public holds no extra currency) and zero excess reserves held by banks.',
+          'Real-World Money Multiplier: Smaller than 1/RRR because households hold currency (currency-deposit ratio, c) and banks hold excess reserves (e).',
+          'Credit Creation Limit: Constrained by central bank reserve ratios (CRR/SLR) and borrowers’ willingness to take loans.'
+        ],
+        formulas: [
+          { label: 'Simple Money Multiplier', expr: 'm = 1 / RRR', note: 'RRR = Required Reserve Ratio.' },
+          { label: 'Complete Money Multiplier', expr: 'm = (1 + c) / (c + r + e)', note: 'c = currency ratio, r = required reserve, e = excess reserve.' }
+        ],
+        examNotes: [
+          'Increasing the Cash Reserve Ratio (CRR) REDUCES the money multiplier and contracts money supply.',
+          'Increasing banking habit (lowering currency-deposit ratio c) INCREASES the money multiplier.'
+        ],
+        related: ['money-supply', 'central-banking-tools', 'basel-norms']
+      },
+      {
+        id: 'central-banking-tools',
+        branchId: 'money',
+        title: 'Central Banking Tools: Repo, CRR, SLR & OMO',
+        subtitle: 'Quantitative and qualitative instruments of monetary policy.',
+        examTags: ['UPSC', 'UGC-NET', 'AP/IB'],
+        overview: 'Central banks (RBI, Federal Reserve, ECB) manage liquidity, interest rates, and inflation using monetary policy instruments. Quantitative tools affect aggregate credit volume, while qualitative tools (margin requirements, moral suasion) direct credit to specific sectors.',
+        concepts: [
+          'Repo Rate: Rate at which commercial banks borrow short-term funds from the Central Bank against government securities. Raising Repo = Hawkish/Contractionary.',
+          'Reverse Repo / SDF: Rate at which Central Bank absorbs excess liquidity from banks.',
+          'CRR (Cash Reserve Ratio): Mandatory % of Net Demand & Time Liabilities (NDTL) kept as cash with RBI (earns no interest).',
+          'SLR (Statutory Liquidity Ratio): Mandatory % of NDTL banks must hold in liquid assets (cash, gold, govt securities).',
+          'Open Market Operations (OMO): Buying government bonds injects liquidity; selling bonds absorbs liquidity.'
+        ],
+        formulas: [
+          { label: 'Policy Transmission', expr: '↑Repo → ↑Market Rates → ↓Investment & AD → ↓Inflation', note: 'Operates with variable time lags (6–18 months).' }
+        ],
+        examNotes: [
+          'In India, the Monetary Policy Committee (MPC—6 members, chaired by RBI Governor) sets the Repo Rate under Flexible Inflation Targeting (4% ± 2%).',
+          'Bank Rate is for long-term lending without collateral; Repo is short-term with collateral.'
+        ],
+        related: ['money-multiplier', 'qe-liquidity-trap', 'is-lm']
+      },
+      {
+        id: 'qe-liquidity-trap',
+        branchId: 'money',
+        title: 'Quantitative Easing (QE) & Liquidity Trap',
+        subtitle: 'Unconventional monetary policy at the Zero Lower Bound.',
+        examTags: ['UPSC', 'UGC-NET', 'GRE'],
+        overview: 'When nominal interest rates hit near zero (Zero Lower Bound) during deep recessions, conventional rate cuts lose traction. This creates a Liquidity Trap, where households and banks hoard cash rather than spending or lending—rendering standard monetary policy ineffective.',
+        concepts: [
+          'Liquidity Trap (Keynes): Money demand becomes infinitely elastic (horizontal LM curve); extra money supply is simply absorbed into idle cash balances.',
+          'Quantitative Easing (QE): Central bank purchases long-term government bonds and mortgage-backed securities to lower long-term yields, boost asset prices, and stimulate credit.',
+          'Forward Guidance: Central bank communicates its commitment to keep rates low for an extended period to shape expectations.'
+        ],
+        formulas: [
+          { label: 'Bond Price – Yield Inverse Law', expr: 'Bond Price ∝ 1 / Interest Rate', note: 'QE buys bonds → pushes bond prices up → pushes long-term yields down.' }
+        ],
+        examNotes: [
+          'In a Liquidity Trap, Fiscal Policy (government spending) is maximally effective because there is ZERO crowding out.',
+          'Helicopter Money (Milton Friedman) refers to direct central-bank-financed cash transfers to citizens.'
+        ],
+        related: ['central-banking-tools', 'is-lm', 'keynesian-school']
+      },
+      {
+        id: 'basel-norms',
+        branchId: 'money',
+        title: 'Banking Regulation & Basel III Norms',
+        subtitle: 'International prudential standards for bank capital adequacy and liquidity.',
+        examTags: ['UPSC', 'UGC-NET'],
+        overview: 'Issued by the Basel Committee on Banking Supervision (BCBS) at the Bank for International Settlements (BIS) in response to the 2008 Global Financial Crisis, Basel III strengthens bank resilience against systemic shocks.',
+        concepts: [
+          'Capital Adequacy Ratio (CAR / CRAR): Ratio of a bank’s Tier-1 + Tier-2 capital to its Risk-Weighted Assets (RWA). Basel III requires minimum 8% (+ 2.5% Capital Conservation Buffer = 10.5%; RBI mandates 9% + 2.5% = 11.5%).',
+          'Liquidity Coverage Ratio (LCR): Banks must hold enough High-Quality Liquid Assets (HQLA) to survive a 30-day acute stress scenario (LCR ≥ 100%).',
+          'Net Stable Funding Ratio (NSFR): Ensures stable funding over a 1-year horizon to prevent maturity mismatches.'
+        ],
+        formulas: [
+          { label: 'Capital Adequacy Ratio (CRAR)', expr: 'CRAR = (Tier 1 Capital + Tier 2 Capital) / Risk-Weighted Assets', note: 'Higher risk loans require more equity capital.' }
+        ],
+        examNotes: [
+          'Countercyclical Capital Buffer (0%–2.5%) is built up during credit booms and released during downturns.',
+          'Non-Performing Asset (NPA) in India: Loan where principal or interest remains overdue for more than 90 days.'
+        ],
+        related: ['money-multiplier', 'information-economics', 'central-banking-tools']
+      },
+
+      // --- BRANCH 5: PUBLIC FINANCE & FISCAL POLICY (5) ---
+      {
+        id: 'govt-budget',
+        branchId: 'public',
+        title: 'Government Budget: Revenue vs. Capital Accounts',
+        subtitle: 'Structure of public receipts, public expenditure, and fiscal planning.',
+        examTags: ['UPSC', 'UGC-NET', 'AP/IB'],
+        overview: 'The Government Budget is an annual financial statement of estimated receipts and expenditures. It is divided into the Revenue Account (recurring items that do not alter assets/liabilities) and the Capital Account (items that create assets or reduce/increase liabilities).',
+        concepts: [
+          'Revenue Receipts: Tax revenue (income tax, GST) + Non-tax revenue (dividends, fees). Neither create liability nor reduce assets.',
+          'Capital Receipts: Borrowings (debt-creating), disinvestment/privatization proceeds, and loan recoveries (non-debt-creating).',
+          'Revenue vs. Capital Expenditure: Salaries, subsidies, and interest payments are Revenue Expenditure; building highways, railways, and schools is Capital Expenditure (higher multiplier).'
+        ],
+        formulas: [
+          { label: 'Budget Identity', expr: 'Total Expenditure = Revenue Exp + Capital Exp', note: 'Capex has a much higher GDP multiplier (~2.5–3x) than Revenue Exp (~0.5–0.9x).' }
+        ],
+        examNotes: [
+          'Article 112 of the Indian Constitution refers to the Union Budget as the "Annual Financial Statement".',
+          'Interest payments on past debt are Revenue Expenditure; repayment of loan principal is Capital Expenditure.'
+        ],
+        related: ['fiscal-deficits', 'taxation-public-debt', 'crowding-out']
+      },
+      {
+        id: 'fiscal-deficits',
+        branchId: 'public',
+        title: 'Fiscal, Primary & Revenue Deficits',
+        subtitle: 'Key indicators of government borrowing and fiscal sustainability.',
+        examTags: ['UPSC', 'UGC-NET'],
+        overview: 'Deficit indicators measure the gap between government spending and non-debt revenues, revealing whether the state is borrowing to build productive assets or merely to fund day-to-day consumption.',
+        concepts: [
+          'Revenue Deficit: Revenue Expenditure − Revenue Receipts. Indicates government is dissaving (borrowing for consumption).',
+          'Fiscal Deficit: Total Expenditure − Total Receipts (excluding borrowings). Equals total net borrowing requirement of the government.',
+          'Primary Deficit: Fiscal Deficit − Interest Payments. Measures current-year fiscal indiscipline excluding legacy debt burden.',
+          'Effective Revenue Deficit: Revenue Deficit − Grants for creation of capital assets.'
+        ],
+        formulas: [
+          { label: 'Fiscal Deficit', expr: 'FD = Total Exp - (Revenue Receipts + Non-Debt Capital Receipts)', note: 'FRBM Act targets FD at 3% of GDP.' },
+          { label: 'Primary Deficit', expr: 'PD = Fiscal Deficit - Interest Payments', note: 'Zero PD means borrowing is solely to pay interest on past debt.' }
+        ],
+        examNotes: [
+          'Disinvestment receipts are Non-Debt Capital Receipts, so they REDUCE the Fiscal Deficit.',
+          'Monetization of deficit (printing money via central bank) is highly inflationary and was phased out in India via Ways and Means Advances (WMA).'
+        ],
+        related: ['govt-budget', 'crowding-out', 'taxation-public-debt']
+      },
+      {
+        id: 'crowding-out',
+        branchId: 'public',
+        title: 'Crowding Out Effect & Ricardian Equivalence',
+        subtitle: 'Limitations of debt-financed expansionary fiscal policy.',
+        examTags: ['AP/IB', 'UGC-NET', 'GRE', 'UPSC'],
+        overview: 'When a government finances a fiscal deficit by borrowing heavily in domestic financial markets, it increases the demand for loanable funds, driving up real interest rates. Higher interest rates discourage interest-sensitive private investment—a phenomenon known as Crowding Out.',
+        concepts: [
+          'Complete vs. Partial Crowding Out: At full employment (vertical LRAS), crowding out is 100%; during a recession with idle capacity, crowding out is partial or minimal.',
+          'Crowding In: Public infrastructure spending (roads, power grids) can raise private sector productivity and "crowd in" private investment.',
+          'Ricardian Equivalence (Barro-Ricardo): Forward-looking taxpayers realize debt-financed tax cuts mean higher future taxes, so they save the tax cut instead of spending it—leaving AD unchanged.'
+        ],
+        formulas: [
+          { label: 'Loanable Funds Market', expr: 'S_private + (T - G) = I(r)', note: 'Higher deficit (G > T) reduces National Saving, raising r.' }
+        ],
+        examNotes: [
+          'In an open economy with flexible exchange rates, higher r attracts foreign capital, appreciates the currency, and crowds out Net Exports too.',
+          'Simulate Crowding Out directly in our Interactive IS-LM Lab!'
+        ],
+        related: ['is-lm', 'fiscal-deficits', 'keynesian-cross']
+      },
+      {
+        id: 'laffer-curve',
+        branchId: 'public',
+        title: 'Laffer Curve & Optimal Taxation',
+        subtitle: 'The inverted-U relationship between tax rates and total tax revenue.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Popularized by Arthur Laffer in the 1970s, the Laffer Curve illustrates that tax revenue is zero at both a 0% tax rate and a 100% tax rate (where no one has incentive to work). Between these extremes lies a revenue-maximizing tax rate (t*).',
+        concepts: [
+          'Arithmetic vs. Economic Effect: Raising tax rates increases revenue per dollar earned (arithmetic), but reduces labor supply, investment, and compliance (economic/substitution effect).',
+          'Prohibitive Range: To the right of t*, cutting tax rates can actually INCREASE total tax revenue by boosting economic activity and curbing tax evasion.',
+          'Tax Buoyancy vs. Tax Elasticity: Buoyancy measures total revenue response to GDP growth (including rate changes); Elasticity measures automatic response holding tax laws constant.'
+        ],
+        formulas: [
+          { label: 'Tax Buoyancy', expr: 'Buoyancy = (%Δ Tax Revenue) / (%Δ Nominal GDP)', note: 'Buoyancy > 1 indicates a responsive tax system.' }
+        ],
+        examNotes: [
+          'Empirical studies show most modern economies operate to the LEFT of the Laffer peak, meaning tax cuts usually reduce revenue in the short run.',
+          'Ramsey Rule of Optimal Taxation: Tax goods inversely proportional to their price elasticity of demand to minimize deadweight loss.'
+        ],
+        related: ['taxation-public-debt', 'market-equilibrium', 'elasticity']
+      },
+      {
+        id: 'taxation-public-debt',
+        branchId: 'public',
+        title: 'Taxation Systems (Progressive, Regressive, GST) & Public Debt',
+        subtitle: 'Equity vs. efficiency in taxation and debt sustainability.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'Taxation is the primary source of state revenue and a tool for income redistribution. Public debt represents the cumulative stock of past fiscal deficits owed to domestic and foreign creditors.',
+        concepts: [
+          'Progressive Tax: Average tax rate rises with income (e.g., personal income tax)—promotes vertical equity.',
+          'Regressive Tax: Takes a larger percentage of income from low-income earners (e.g., flat sales tax / GST on essentials).',
+          'GST (Goods & Services Tax): Destination-based Value Added Tax (VAT) with Input Tax Credit (ITC), eliminating the cascading "tax-on-tax" effect.',
+          'Debt Sustainability (Domar Condition): Public debt-to-GDP ratio stabilizes if nominal GDP growth rate (g) exceeds the nominal interest rate on debt (r).'
+        ],
+        formulas: [
+          { label: 'Debt-to-GDP Dynamics', expr: 'Δ(D/Y) = (r - g)(D/Y) + Primary Deficit / Y', note: 'If g > r, economy can outgrow its debt.' }
+        ],
+        examNotes: [
+          'Direct Taxes (Income, Corporate) cannot be shifted; Indirect Taxes (GST, Customs) are shifted to final consumers.',
+          'Tobin Tax is a proposed small tax on spot currency conversions to curb speculative hot money flows.'
+        ],
+        related: ['laffer-curve', 'fiscal-deficits', 'govt-budget']
+      },
+
+      // --- BRANCH 6: INTERNATIONAL ECONOMICS & TRADE (6) ---
+      {
+        id: 'comparative-advantage',
+        branchId: 'international',
+        title: 'Absolute & Comparative Advantage',
+        subtitle: 'Why nations gain from specialization and voluntary international trade.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'Adam Smith introduced Absolute Advantage (producing a good with fewer inputs). David Ricardo revolutionized trade theory with Comparative Advantage (1817): even if one nation is more efficient in producing EVERY good, both nations still gain from trade by specializing in the good where they have the LOWER opportunity cost.',
+        concepts: [
+          'Terms of Trade (ToT): Ratio of export prices to import prices (Px / Pm × 100). Mutually beneficial trade occurs at any ToT strictly between the two countries’ domestic opportunity cost ratios.',
+          'Gains from Trade: Specialization increases global output and allows countries to consume beyond their domestic PPFs.',
+          'Limitations: Ricardian model assumes constant opportunity costs, zero transport costs, and immobile factors across borders.'
+        ],
+        formulas: [
+          { label: 'Terms of Trade (Net Barter)', expr: 'ToT = (Price Index of Exports / Price Index of Imports) × 100', note: 'Rising ToT means more imports per unit of export.' }
+        ],
+        examNotes: [
+          'Comparative advantage is determined by RELATIVE labor productivity (opportunity cost), NOT absolute productivity.',
+          'Prebisch-Singer Hypothesis argues that Terms of Trade of primary commodity exporters deteriorate over the long run.'
+        ],
+        related: ['heckscher-ohlin', 'ppf', 'classical-school']
+      },
+      {
+        id: 'heckscher-ohlin',
+        branchId: 'international',
+        title: 'Heckscher-Ohlin (Factor Proportions) Model',
+        subtitle: 'How relative factor endowments shape international trade patterns.',
+        examTags: ['UGC-NET', 'GRE', 'UPSC'],
+        overview: 'The Heckscher-Ohlin (H-O) theorem extends Ricardo by incorporating multiple factors of production (Capital and Labor). It states that a country exports goods that intensively use its relatively ABUNDANT factor and imports goods that intensively use its relatively SCARCE factor.',
+        concepts: [
+          'Stolper-Samuelson Theorem: Free trade raises the real return of a country’s abundant factor and lowers the real return of its scarce factor (explains domestic political opposition to trade).',
+          'Factor Price Equalization (Samuelson): Under free trade, wages and capital returns tend to equalize across nations even without migration.',
+          'Leontief Paradox (1953): Wassily Leontief found the capital-abundant US exported labor-intensive goods—later explained by high-skilled Human Capital.'
+        ],
+        formulas: [
+          { label: 'Factor Abundance Criterion', expr: '(K / L)_Home > (K / L)_Foreign  ⇒  Home exports K-intensive good', note: 'Assumes identical technology and tastes.' }
+        ],
+        examNotes: [
+          'Rybczynski Theorem: At constant goods prices, an increase in one factor endowment causes a more-than-proportional expansion in the industry using that factor intensively and a contraction in the other.',
+          'New Trade Theory (Paul Krugman) explains intra-industry trade via economies of scale and product differentiation.'
+        ],
+        related: ['comparative-advantage', 'tariffs-protectionism', 'factors-production']
+      },
+      {
+        id: 'tariffs-protectionism',
+        branchId: 'international',
+        title: 'Tariffs, Quotas & Protectionism',
+        subtitle: 'Welfare effects of trade barriers, dumping, and infant industry arguments.',
+        examTags: ['AP/IB', 'UGC-NET', 'UPSC'],
+        overview: 'Protectionism uses policy barriers to shield domestic industries from foreign competition. While it benefits domestic producers and generates tariff revenue, it raises consumer prices and creates net Deadweight Loss for a small open economy.',
+        concepts: [
+          'Tariff: Tax on imported goods (Ad valorem % or Specific per-unit). Generates government revenue.',
+          'Import Quota: Quantitative limit on imports. Creates "quota rents" captured by license holders rather than the government.',
+          'Non-Tariff Barriers (NTBs): Sanitary standards, local content rules, voluntary export restraints (VERs).',
+          'Anti-Dumping Duty: Imposed when foreign firms export below home-market price or cost of production.'
+        ],
+        formulas: [
+          { label: 'Effective Rate of Protection (ERP)', expr: 'ERP = (t_f - a·t_i) / (1 - a)', note: 't_f = tariff on final good, t_i = tariff on input, a = input share.' }
+        ],
+        examNotes: [
+          'For a LARGE country, an "Optimal Tariff" can improve its Terms of Trade enough to outweigh domestic DWL (beggar-thy-neighbor policy).',
+          'Infant Industry Argument (Alexander Hamilton / Friedrich List): Temporary protection allows young industries to achieve economies of scale.'
+        ],
+        related: ['comparative-advantage', 'bop', 'mundell-fleming']
+      },
+      {
+        id: 'bop',
+        branchId: 'international',
+        title: 'Balance of Payments (BoP): Current & Capital Accounts',
+        subtitle: 'Systematic double-entry record of a nation’s international transactions.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET'],
+        overview: 'The Balance of Payments records all economic transactions between residents of a country and the rest of the world over a year. By double-entry accounting, the overall BoP always sums to zero when Official Reserve Transactions are included.',
+        concepts: [
+          'Current Account: Trade in goods (Balance of Trade), trade in services (invisibles like IT/tourism), net investment income, and unilateral transfers (remittances).',
+          'Capital & Financial Account: Foreign Direct Investment (FDI—long-term, stable), Foreign Portfolio Investment (FPI/FII—volatile "hot money"), external commercial borrowings, and NRI deposits.',
+          'BoP Crisis: Occurs when Current Account Deficit (CAD) cannot be financed by Capital Account inflows, depleting Forex Reserves (e.g., India 1991).'
+        ],
+        formulas: [
+          { label: 'BoP Accounting Identity', expr: 'Current Account + Capital/Financial Account + ΔForex Reserves = 0', note: 'Surplus adds to Central Bank reserves.' }
+        ],
+        examNotes: [
+          'Remittances from Indians abroad are recorded under Current Account (Secondary Income / Transfers), NOT Capital Account.',
+          'Marshall-Lerner Condition: Currency depreciation improves the trade balance only if |Ed_exports| + |Ed_imports| > 1 (produces the J-Curve effect).'
+        ],
+        related: ['exchange-rates-ppp', 'tariffs-protectionism', 'mundell-fleming']
+      },
+      {
+        id: 'exchange-rates-ppp',
+        branchId: 'international',
+        title: 'Exchange Rate Regimes & Purchasing Power Parity',
+        subtitle: 'Floating vs. fixed currencies, NEER/REER, and the Big Mac Index.',
+        examTags: ['UPSC', 'AP/IB', 'UGC-NET', 'GRE'],
+        overview: 'An exchange rate is the price of one currency in terms of another. Regimes range from Fixed/Pegged (central bank intervenes to maintain a rate) to Managed Float ("Dirty Float"—like India) and Pure Free Float.',
+        concepts: [
+          'Depreciation vs. Devaluation: Depreciation is market-driven fall in currency value; Devaluation is deliberate official reduction under a fixed regime. Both make exports cheaper and imports costlier.',
+          'NEER & REER: Nominal Effective Exchange Rate (trade-weighted average); Real Effective Exchange Rate adjusts NEER for inflation differentials—REER > 100 signals overvaluation (loss of export competitiveness).',
+          'Purchasing Power Parity (PPP): Long-run theory stating exchange rates adjust so an identical basket of goods costs the same across countries (popularized by The Economist’s Big Mac Index).'
+        ],
+        formulas: [
+          { label: 'Real Exchange Rate (RER)', expr: 'RER = e × (P_foreign / P_domestic)', note: 'Measures real competitiveness of domestic goods.' }
+        ],
+        examNotes: [
+          'India is the 3rd largest economy in the world in PPP terms, ahead of its Nominal USD rank.',
+          'Covered Interest Parity links spot rates, forward rates, and domestic/foreign interest differentials.'
+        ],
+        related: ['bop', 'mundell-fleming', 'inflation-deflation']
+      },
+      {
+        id: 'mundell-fleming',
+        branchId: 'international',
+        title: 'Mundell-Fleming Model & Global Institutions',
+        subtitle: 'Impossible Trinity (Trilemma) and roles of IMF, World Bank, WTO & ADB.',
+        examTags: ['UPSC', 'UGC-NET', 'GRE'],
+        overview: 'The Mundell-Fleming model extends IS-LM to an open economy with capital mobility. Its central insight is the Impossible Trinity (Macroeconomic Trilemma): a nation cannot simultaneously maintain (1) a Fixed Exchange Rate, (2) Free Capital Mobility, and (3) Independent Monetary Policy—it can choose at most two.',
+        concepts: [
+          'Policy Under Perfect Capital Mobility: Under Floating rates, Monetary policy is powerful and Fiscal policy is ineffective (due to currency appreciation); under Fixed rates, Fiscal policy is powerful and Monetary policy is powerless.',
+          'IMF (Bretton Woods, 1944): Provides short-term BoP crisis loans, surveillance, and Special Drawing Rights (SDR basket: USD, EUR, CNY, JPY, GBP).',
+          'World Bank (IBRD + IDA): Long-term development and poverty-reduction loans.',
+          'WTO (1995, replaced GATT): Rules-based global trade arbitration, MFN principle, TRIPS, and Agreement on Agriculture (Amber/Blue/Green Box subsidies).'
+        ],
+        formulas: [
+          { label: 'Impossible Trinity', expr: 'Choose ≤ 2 of: {Fixed FX, Free Capital Flow, Independent Monetary Policy}', note: 'India balances via Managed Float & partial capital controls.' }
+        ],
+        examNotes: [
+          'WTO Green Box subsidies are non-trade-distorting (permitted without limit); Amber Box subsidies distort trade (subject to de minimis caps).',
+          'Asian Development Bank (ADB, HQ Manila) focuses on Asian infrastructure and poverty alleviation.'
+        ],
+        related: ['is-lm', 'bop', 'exchange-rates-ppp']
+      },
+
+      // --- BRANCH 7: DEVELOPMENT, GROWTH & ECONOMETRICS (5) ---
+      {
+        id: 'solow-harrod-domar',
+        branchId: 'development',
+        title: 'Harrod-Domar & Solow-Swan Growth Models',
+        subtitle: 'Capital accumulation, diminishing returns, and long-run steady-state growth.',
+        examTags: ['UGC-NET', 'GRE', 'UPSC'],
+        overview: 'Economic growth theories explain how economies expand productive capacity over decades. While Harrod-Domar emphasized savings and capital-output ratios, Robert Solow’s neoclassical model showed that capital accumulation alone cannot sustain per-capita growth indefinitely—technological progress is the ultimate engine.',
+        concepts: [
+          'Harrod-Domar Model: Growth rate g = s / v (Savings rate divided by Capital-Output Ratio). Features "knife-edge" instability. Influenced India’s First Five-Year Plan.',
+          'Solow-Swan Model: Assumes diminishing returns to capital. Economy converges to a Steady State where Investment = Depreciation + Population Growth.',
+          'Conditional Convergence: Poorer countries with similar savings/institutions grow faster than rich countries, catching up over time.'
+        ],
+        formulas: [
+          { label: 'Harrod-Domar Growth Rate', expr: 'g = s / ICOR', note: 'ICOR = Incremental Capital-Output Ratio (lower ICOR = higher efficiency).' },
+          { label: 'Solow Steady-State Condition', expr: 's · f(k*) = (δ + n + g) · k*', note: 's = savings rate, δ = depreciation, n = pop growth, g = tech growth.' }
+        ],
+        examNotes: [
+          'In the Solow model, a higher savings rate raises the LEVEL of steady-state income per capita, but NOT the long-run growth rate.',
+          'Solow Residual = Total Factor Productivity (TFP), the portion of growth not explained by capital or labor.'
+        ],
+        related: ['endogenous-growth', 'production-functions', 'ppf']
+      },
+      {
+        id: 'endogenous-growth',
+        branchId: 'development',
+        title: 'Endogenous Growth Theory (Romer & Lucas)',
+        subtitle: 'Knowledge spillovers, R&D, human capital, and sustained increasing returns.',
+        examTags: ['UGC-NET', 'GRE', 'UPSC'],
+        overview: 'Unlike the Solow model—which treats technology as "manna from heaven" (exogenous)—Endogenous Growth Theory (Paul Romer, Robert Lucas) explains technological progress from WITHIN the economic system via intentional R&D, human capital investment, and innovation incentives.',
+        concepts: [
+          'Non-Rivalrous Knowledge: Ideas and software can be used simultaneously by millions at near-zero marginal cost, generating Increasing Returns to Scale.',
+          'AK Model: Y = A·K (broad capital including human capital), removing diminishing returns so higher savings permanently raise the growth rate.',
+          'Policy Implications: Subsidizing education, R&D, patents, and digital infrastructure permanently accelerates long-run growth.'
+        ],
+        formulas: [
+          { label: 'AK Endogenous Growth Rate', expr: 'g = s·A - δ', note: 'Growth is permanently sensitive to savings rate s and productivity A.' }
+        ],
+        examNotes: [
+          'Paul Romer won the 2018 Nobel Prize in Economics for integrating technological innovations into long-run macroeconomic analysis.',
+          'Explains why rich nations do not necessarily slow down and why global divergence can persist.'
+        ],
+        related: ['solow-harrod-domar', 'hdi-sdgs', 'factors-production']
+      },
+      {
+        id: 'inequality-gini-lorenz',
+        branchId: 'development',
+        title: 'Inequality & Poverty: Gini, Lorenz & Kuznets Curves',
+        subtitle: 'Quantifying income distribution, poverty lines, and structural transition.',
+        examTags: ['UPSC', 'UGC-NET', 'AP/IB'],
+        overview: 'Economic development encompasses not only aggregate growth but also equitable distribution and poverty eradication. Economists use geometric curves and composite indices to measure income dispersion and deprivation.',
+        concepts: [
+          'Lorenz Curve: Plots cumulative % of population against cumulative % of income. Greater bow away from the 45° Line of Perfect Equality = higher inequality.',
+          'Gini Coefficient: Ratio of area between Equality Line and Lorenz Curve to total triangle area. Ranges from 0 (perfect equality) to 1 (complete inequality).',
+          'Kuznets Curve: Inverted-U hypothesis—as an economy industrializes, inequality initially rises, peaks, and later falls. (Environmental Kuznets Curve applies this to pollution.)',
+          'Poverty Measurement: Headcount Ratio, Poverty Gap Index, and Multidimensional Poverty Index (MPI).'
+        ],
+        formulas: [
+          { label: 'Gini Coefficient', expr: 'Gini = A / (A + B) = 2A', note: '0 = Perfect Equality; 1 = One person holds all income.' }
+        ],
+        examNotes: [
+          'Palma Ratio = income share of richest 10% divided by income share of poorest 40%.',
+          'Build and test your own Lorenz Curve & Gini Coefficient in our Interactive Labs!'
+        ],
+        related: ['hdi-sdgs', 'sen-welfare', 'taxation-public-debt']
+      },
+      {
+        id: 'hdi-sdgs',
+        branchId: 'development',
+        title: 'Human Development Index (HDI), MPI & SDGs',
+        subtitle: 'Beyond GDP: measuring human capabilities and sustainable development.',
+        examTags: ['UPSC', 'UGC-NET'],
+        overview: 'Created by Mahbub ul Haq and Amartya Sen for the UNDP (1990), the Human Development Index (HDI) shifts focus from national income to human well-being. It is complemented by the Multidimensional Poverty Index (MPI) and the UN’s 17 Sustainable Development Goals (SDGs, 2015–2030).',
+        concepts: [
+          'Three Dimensions of HDI: (1) Health (Life Expectancy at Birth), (2) Education (Mean Years & Expected Years of Schooling), (3) Standard of Living (GNI per capita in PPP $).',
+          'Geometric Mean: Since 2010, HDI uses the geometric mean of the three normalized dimension indices so high income cannot fully mask poor health/education.',
+          'Global MPI (OPHI & UNDP): Tracks 10 indicators across Health, Education, and Living Standards.'
+        ],
+        formulas: [
+          { label: 'HDI Formula', expr: 'HDI = (I_Health × I_Education × I_Income)^(1/3)', note: 'Values range from 0 to 1 (> 0.800 = Very High).' }
+        ],
+        examNotes: [
+          'NITI Aayog publishes India’s National Multidimensional Poverty Index (adding Maternal Health & Bank Account to the 10 global indicators).',
+          'SDGs replaced the Millennium Development Goals (MDGs) in 2015 with a target year of 2030.'
+        ],
+        related: ['sen-welfare', 'inequality-gini-lorenz', 'national-income']
+      },
+      {
+        id: 'econometrics-ols',
+        branchId: 'development',
+        title: 'Econometrics Fundamentals: OLS, Causality & Elasticity',
+        subtitle: 'Applying statistical inference and data science to test economic theories.',
+        examTags: ['UGC-NET', 'GRE'],
+        overview: 'Econometrics combines economic theory, mathematics, and statistics to quantify relationships and test hypotheses using observational or experimental data. Ordinary Least Squares (OLS) regression is its foundational estimator.',
+        concepts: [
+          'Gauss-Markov Theorem: Under classical assumptions (linearity, exogeneity, homoscedasticity, no autocorrelation), OLS is BLUE — Best Linear Unbiased Estimator.',
+          'Causality vs. Correlation: Omitted Variable Bias (OVB), reverse causality, and measurement error violate exogeneity. Modern causal inference uses Randomized Controlled Trials (RCTs), Difference-in-Differences (DiD), Instrumental Variables (IV), and Regression Discontinuity (RDD).',
+          'Log-Log Regression: ln(Q) = β₀ + β₁·ln(P) + u directly estimates Price Elasticity as the coefficient β₁.'
+        ],
+        formulas: [
+          { label: 'Simple OLS Slope Estimator', expr: 'β̂₁ = Cov(X, Y) / Var(X)', note: 'Minimizes the Sum of Squared Residuals (SSR).' },
+          { label: 'Coefficient of Determination', expr: 'R² = 1 - (SSR / SST)', note: 'Proportion of variance in Y explained by X.' }
+        ],
+        examNotes: [
+          'Heteroscedasticity does NOT bias OLS coefficients, but invalidates standard errors (t-stats); fixed using White’s robust standard errors.',
+          'Abhijit Banerjee, Esther Duflo, and Michael Kremer won the 2019 Nobel Prize for pioneering RCTs in development economics.'
+        ],
+        related: ['elasticity', 'hdi-sdgs', 'behavioral-economics']
+      },
+
+      // --- BRANCH 8: HISTORY OF ECONOMIC THOUGHT & PIONEERS (6) ---
+      {
+        id: 'classical-school',
+        branchId: 'thought',
+        title: 'Classical School: Adam Smith & David Ricardo',
+        subtitle: 'Laissez-faire, the Invisible Hand, division of labor, and Say’s Law.',
+        examTags: ['UPSC', 'UGC-NET', 'AP/IB'],
+        overview: 'The Classical School (late 18th–19th century) established economics as an independent discipline. Pioneered by Adam Smith’s The Wealth of Nations (1776), it championed free markets, limited government, specialization, and self-correcting macroeconomic equilibrium.',
+        concepts: [
+          'Adam Smith: "Invisible Hand" (self-interest in competitive markets promotes social welfare), Division of Labor (pin factory example), and Labor Theory of Value.',
+          'David Ricardo: Comparative Advantage, Ricardian Theory of Rent (differential fertility of land), and Iron Law of Wages.',
+          'Say’s Law of Markets (J.B. Say): "Supply creates its own demand"—general gluts (prolonged recessions) are impossible if wages and prices are flexible.'
+        ],
+        formulas: [
+          { label: 'Classical Labor Market', expr: 'Flexible W & P  ⇒  Automatic Full Employment', note: 'Challenged by Keynes during the Great Depression.' }
+        ],
+        examNotes: [
+          'Thomas Malthus (Classical pessimist) argued population grows geometrically while food grows arithmetically (Malthusian Trap).',
+          'Adam Smith was NOT an anarchist—he endorsed state funding for defense, justice, and public works.'
+        ],
+        related: ['comparative-advantage', 'economic-systems', 'keynesian-school']
+      },
+      {
+        id: 'marxism',
+        branchId: 'thought',
+        title: 'Marxism: Karl Marx & Historical Materialism',
+        subtitle: 'Labor theory of value, surplus value, class struggle, and crises of capitalism.',
+        examTags: ['UGC-NET', 'UPSC'],
+        overview: 'In Das Kapital (1867), Karl Marx critiqued classical political economy, arguing that capitalism contains internal contradictions driven by class conflict between the bourgeoisie (capital owners) and the proletariat (wage laborers).',
+        concepts: [
+          'Surplus Value: Workers produce value exceeding their subsistence wage; capitalists appropriate this surplus value as profit (exploitation).',
+          'Organic Composition of Capital: Rising ratio of constant capital (machines, c) to variable capital (labor, v) leads to a "Tendency of the Rate of Profit to Fall".',
+          'Reserve Army of Labor: Structural unemployment maintained by capitalism to keep wages depressed.'
+        ],
+        formulas: [
+          { label: 'Rate of Exploitation (Surplus Value)', expr: 's\' = s / v   |   Rate of Profit: r = s / (c + v)', note: 'c = constant capital, v = variable capital, s = surplus value.' }
+        ],
+        examNotes: [
+          'Marx drew heavily on Ricardo’s Labor Theory of Value but turned it into a critique of capital accumulation.',
+          'Historical Materialism posits that economic modes of production (base) shape politics, law, and culture (superstructure).'
+        ],
+        related: ['economic-systems', 'classical-school', 'inequality-gini-lorenz']
+      },
+      {
+        id: 'neoclassical-school',
+        branchId: 'thought',
+        title: 'Neoclassical & Marginalist Revolution: Alfred Marshall',
+        subtitle: 'Marginal utility, supply-demand scissors, and partial equilibrium.',
+        examTags: ['UGC-NET', 'AP/IB'],
+        overview: 'In the 1870s, William Stanley Jevons, Carl Menger, and Léon Walras sparked the Marginalist Revolution, replacing the Labor Theory of Value with subjective Marginal Utility. Alfred Marshall synthesized classical cost-of-production and marginal utility in Principles of Economics (1890).',
+        concepts: [
+          'Marshallian Scissors: Just as both blades of a pair of scissors cut paper, both Supply (cost) and Demand (utility) jointly determine market price.',
+          'Partial Equilibrium (Marshall) vs. General Equilibrium (Walras): Marshall analyzed one market ceteris paribus; Walras modeled simultaneous equilibrium across all markets.',
+          'Key Contributions: Formalized Price Elasticity, Consumer Surplus, Quasi-Rent, and Short-Run vs. Long-Run time periods.'
+        ],
+        formulas: [
+          { label: 'Marginalist Value Principle', expr: 'Price = Marginal Utility = Marginal Cost', note: 'Resolves the classical Diamond-Water Paradox.' }
+        ],
+        examNotes: [
+          'Diamond-Water Paradox: Water has high Total Utility but low Marginal Utility (abundant); diamonds have low Total Utility but high Marginal Utility (scarce).',
+          'Vilfredo Pareto introduced Pareto Optimality—no one can be made better off without making someone else worse off.'
+        ],
+        related: ['consumer-theory', 'demand-supply', 'elasticity']
+      },
+      {
+        id: 'keynesian-school',
+        branchId: 'thought',
+        title: 'Keynesian Revolution: John Maynard Keynes',
+        subtitle: 'Effective demand, sticky wages, animal spirits, and countercyclical policy.',
+        examTags: ['UPSC', 'UGC-NET', 'AP/IB', 'GRE'],
+        overview: 'During the Great Depression of the 1930s, John Maynard Keynes published The General Theory of Employment, Interest and Money (1936), founding modern macroeconomics. He refuted Say’s Law, arguing that economies can get stuck in underemployment equilibrium due to deficient Aggregate Demand.',
+        concepts: [
+          'Effective Demand: Output and employment are driven by total spending (C + I + G + NX), not just productive capacity.',
+          'Animal Spirits: Volatile psychological optimism/pessimism drives private investment fluctuations.',
+          'Countercyclical Fiscal Policy: During recessions, governments must run deficits to stimulate demand; during booms, run surpluses to cool inflation.'
+        ],
+        formulas: [
+          { label: 'Keynesian Liquidity Preference', expr: 'M_d = L₁(Y) + L₂(r)', note: 'Transaction/precautionary demand + Speculative demand.' }
+        ],
+        examNotes: [
+          'Famous Keynes quote: "In the long run we are all dead"—emphasizing the urgency of short-run stabilization.',
+          'New Keynesian Economics (Mankiw, Stiglitz) provides microfoundations for sticky prices (menu costs) and sticky wages (efficiency wages).'
+        ],
+        related: ['keynesian-cross', 'is-lm', 'qe-liquidity-trap']
+      },
+      {
+        id: 'monetarism-austrian',
+        branchId: 'thought',
+        title: 'Monetarism & Austrian School: Friedman & Hayek',
+        subtitle: 'Monetary rules, spontaneous order, and critiques of central planning.',
+        examTags: ['UGC-NET', 'UPSC', 'GRE'],
+        overview: 'In the mid-20th century, Milton Friedman (Chicago School / Monetarism) and F.A. Hayek (Austrian School) mounted powerful critiques of Keynesian interventionism and socialist planning, reshaping global central banking and market reforms.',
+        concepts: [
+          'Milton Friedman (Monetarism): Advocated a steady k-percent money supply growth rule instead of discretionary policy; introduced Permanent Income Hypothesis and Natural Rate of Unemployment.',
+          'F.A. Hayek (Austrian School): Emphasized dispersed local knowledge—prices act as a decentralized information system that no central planner can replicate ("The Use of Knowledge in Society").',
+          'Austrian Business Cycle Theory: Attributes boom-bust cycles to artificially low central bank interest rates causing malinvestment.'
+        ],
+        formulas: [
+          { label: 'Permanent Income Hypothesis', expr: 'C = c · Y_permanent', note: 'Consumers smooth consumption; temporary tax cuts have weak effects.' }
+        ],
+        examNotes: [
+          'Friedman & Schwartz (1963) argued the Great Depression was worsened by the Federal Reserve allowing the money supply to collapse by a third.',
+          'Hayek’s The Road to Serfdom (1944) warned that central economic planning erodes political liberty.'
+        ],
+        related: ['quantity-theory', 'phillips-curve', 'economic-systems']
+      },
+      {
+        id: 'sen-welfare',
+        branchId: 'thought',
+        title: 'Development & Welfare Economics: Amartya Sen',
+        subtitle: 'Capability Approach, Social Choice Theory, and Entitlements in Famines.',
+        examTags: ['UPSC', 'UGC-NET'],
+        overview: 'Nobel Laureate Amartya Sen (1998) transformed welfare and development economics by shifting evaluation from mere GDP or utility to "human capabilities"—the substantive freedoms people have to lead lives they value.',
+        concepts: [
+          'Capability Approach ("Development as Freedom"): Income is a means, not an end; true development expands freedoms (health, literacy, political voice, gender equality).',
+          'Entitlement Approach to Famines: Famines (e.g., 1943 Bengal Famine) rarely occur due to absolute food unavailability, but because vulnerable groups lose economic "entitlements" (purchasing power) to access food.',
+          'Social Choice Theory: Extended Arrow’s Impossibility Theorem to show how collective decisions can incorporate informational richness beyond pure rankings.'
+        ],
+        formulas: [
+          { label: 'Sen Poverty Index', expr: 'P_S = H · [I + (1 - I) · G_p]', note: 'Combines Headcount (H), Income Gap (I), and Gini among the poor (G_p).' }
+        ],
+        examNotes: [
+          'Sen observed that "no substantial famine has ever occurred in an independent country with a democratic form of government and a relatively free press."',
+          'Sen’s capability framework directly inspired the UNDP Human Development Index (HDI).'
+        ],
+        related: ['hdi-sdgs', 'inequality-gini-lorenz', 'marxism']
+      }
+    ];
+
+    /* ==========================================================================
+       2. COMPETITIVE EXAM MCQ BANK (32 High-Yield Questions across 8 Branches)
+       ========================================================================== */
+    const QUIZ_BANK = [
+      { branch: 'foundations', q: 'Which of the following is NOT an example of an opportunity cost?', opts: ['Foregone salary while attending graduate school', 'Sunk cost already spent on a non-refundable ticket', 'Alternative crop not planted on farmland', 'Leisure time sacrificed for overtime work'], ans: 1, exp: 'Sunk costs are past, irrecoverable expenditures and are excluded from opportunity cost and marginal decision-making.' },
+      { branch: 'foundations', q: 'A concave (bowed-out) Production Possibilities Frontier illustrates:', opts: ['Constant opportunity cost', 'Decreasing opportunity cost', 'Increasing opportunity cost due to specialized resources', 'Economies of scale'], ans: 2, exp: 'Resources are not equally suited to all industries; shifting more resources into one good requires giving up increasingly larger amounts of the other.' },
+      { branch: 'foundations', q: 'George Akerlof’s "Market for Lemons" is the classic illustration of:', opts: ['Moral Hazard', 'Adverse Selection', 'Natural Monopoly', 'Tragedy of the Commons'], ans: 1, exp: 'Adverse selection occurs pre-contractually when hidden information (car quality) drives high-quality sellers out of the market.' },
+      { branch: 'foundations', q: 'In Behavioral Economics, Prospect Theory (Kahneman & Tversky) demonstrates that:', opts: ['Individuals weigh gains and losses symmetrically', 'Losses loom larger than equivalent gains (Loss Aversion)', 'People always maximize expected utility', 'Nudges require legal mandates'], ans: 1, exp: 'Loss aversion shows that the psychological pain of losing $100 is roughly twice as strong as the pleasure of gaining $100.' },
+
+      { branch: 'micro', q: 'If the price of a good rises by 10% and total revenue INCREASES, demand for the good is:', opts: ['Price Elastic (|Ed| > 1)', 'Price Inelastic (|Ed| < 1)', 'Unit Elastic (|Ed| = 1)', 'Perfectly Elastic'], ans: 1, exp: 'When demand is inelastic, the percentage drop in quantity is smaller than the percentage rise in price, so Total Revenue (P × Q) rises.' },
+      { branch: 'micro', q: 'Which condition defines a Giffen Good?', opts: ['Positive income elasticity > 1', 'Inferior good whose negative income effect outweighs the substitution effect', 'Luxury status good with upward demand', 'Perfect complement'], ans: 1, exp: 'A Giffen good is a strongly inferior staple good where a price rise reduces real income so much that consumers buy MORE of it.' },
+      { branch: 'micro', q: 'In the short run, a perfectly competitive firm should shut down immediately if:', opts: ['Price < Average Total Cost (ATC)', 'Price < Average Variable Cost (AVC)', 'Total Revenue < Total Cost', 'Marginal Cost > Average Fixed Cost'], ans: 1, exp: 'If P < min AVC, the firm cannot even cover its variable operating costs and minimizes losses by shutting down.' },
+      { branch: 'micro', q: 'Under First-Degree (Perfect) Price Discrimination, a monopolist:', opts: ['Creates maximum Deadweight Loss', 'Captures the entire Consumer Surplus with zero Deadweight Loss', 'Charges P = min ATC', 'Operates on the inelastic portion of demand'], ans: 1, exp: 'By charging each buyer their exact reservation price, the monopolist produces the socially efficient output (P = MC) with zero DWL, transferring all CS to itself.' },
+      { branch: 'micro', q: 'The Coase Theorem states that private bargaining solves externalities efficiently provided:', opts: ['Government imposes a Pigouvian tax', 'Property rights are well-defined and transaction costs are zero', 'The market is perfectly competitive', 'Externalities are positive only'], ans: 1, exp: 'With clear property rights and negligible transaction costs, affected parties negotiate an efficient outcome regardless of who holds the initial right.' },
+      { branch: 'micro', q: 'A Nash Equilibrium is achieved when:', opts: ['Total payoffs of all players are maximized', 'No player can improve their payoff by unilaterally changing strategy', 'Every player has a dominant strategy', 'Firms collude as a cartel'], ans: 1, exp: 'In a Nash Equilibrium, each player’s strategy is the best response to the strategies chosen by all other players.' },
+
+      { branch: 'macro', q: 'Net National Product at Factor Cost (NNP_FC) is strictly equal to:', opts: ['Gross Domestic Product', 'National Income', 'Personal Disposable Income', 'Nominal GNP'], ans: 1, exp: 'NNP at Factor Cost removes depreciation and net indirect taxes while adding Net Factor Income from Abroad, defining National Income.' },
+      { branch: 'macro', q: 'Stagflation in the AD-AS model is directly caused by:', opts: ['Rightward shift of AD', 'Leftward shift of SRAS (adverse supply shock)', 'Rightward shift of LRAS', 'Leftward shift of AD'], ans: 1, exp: 'An adverse supply shock (e.g., oil price spike) shifts SRAS left, simultaneously raising the price level and lowering real GDP.' },
+      { branch: 'macro', q: 'If the Marginal Propensity to Consume (MPC) is 0.8, the simple Government Spending Multiplier is:', opts: ['1.25', '4.0', '5.0', '8.0'], ans: 2, exp: 'k_G = 1 / (1 - MPC) = 1 / (1 - 0.8) = 1 / 0.2 = 5.0.' },
+      { branch: 'macro', q: 'In the IS-LM model, an expansionary fiscal policy (↑G) shifts the IS curve right, resulting in:', opts: ['Higher Y and lower r', 'Higher Y and higher r (partial crowding out)', 'Lower Y and higher r', 'No change in Y or r'], ans: 1, exp: 'Higher government spending raises output (Y), which increases money demand and pushes up the interest rate (r), partially crowding out private investment.' },
+      { branch: 'macro', q: 'The Long-Run Phillips Curve (LRPC) is:', opts: ['Downward sloping', 'Upward sloping', 'Vertical at the Natural Rate of Unemployment (NAIRU)', 'Horizontal at zero inflation'], ans: 2, exp: 'In the long run, inflation expectations adjust fully, eliminating any permanent trade-off between inflation and unemployment.' },
+      { branch: 'macro', q: 'Which type of unemployment is characterized by zero marginal productivity of extra workers?', opts: ['Frictional unemployment', 'Cyclical unemployment', 'Disguised unemployment', 'Structural unemployment'], ans: 2, exp: 'Disguised unemployment occurs when more workers are engaged (e.g., on small farms) than needed, so removing them does not reduce total output.' },
+
+      { branch: 'money', q: 'Which monetary aggregate is known as "Broad Money" (Aggregate Monetary Resources) in India?', opts: ['M0', 'M1', 'M2', 'M3'], ans: 3, exp: 'M3 = M1 + Net Time Deposits of commercial banks, and is the standard measure of Broad Money.' },
+      { branch: 'money', q: 'If the Reserve Requirement Ratio (RRR) is 10%, the maximum theoretical simple Money Multiplier is:', opts: ['5', '10', '20', '100'], ans: 1, exp: 'Simple Money Multiplier = 1 / RRR = 1 / 0.10 = 10.' },
+      { branch: 'money', q: 'When a Central Bank wants to combat high inflation, it will:', opts: ['Cut the Repo Rate and buy government bonds', 'Raise the Repo Rate and sell government bonds (OMO)', 'Lower the Cash Reserve Ratio (CRR)', 'Launch Quantitative Easing'], ans: 1, exp: 'Raising Repo and selling bonds absorbs liquidity from the banking system, raising interest rates and cooling Aggregate Demand.' },
+      { branch: 'money', q: 'In a Liquidity Trap, which policy is maximally effective in boosting output?', opts: ['Conventional interest rate cuts', 'Expansionary Fiscal Policy', 'Raising CRR', 'Selling foreign reserves'], ans: 1, exp: 'Because the LM curve is horizontal in a liquidity trap, fiscal expansion boosts output without raising interest rates (zero crowding out).' },
+
+      { branch: 'public', q: 'Primary Deficit is defined as:', opts: ['Fiscal Deficit minus Revenue Deficit', 'Fiscal Deficit minus Interest Payments', 'Total Expenditure minus Total Revenue', 'Revenue Expenditure minus Capital Receipts'], ans: 1, exp: 'Primary Deficit = Fiscal Deficit − Interest Payments, isolating current-year borrowing excluding legacy interest obligations.' },
+      { branch: 'public', q: 'Which of the following is classified as a Non-Debt Capital Receipt in a Government Budget?', opts: ['Income Tax collections', 'Market borrowings via treasury bills', 'Disinvestment / privatization proceeds', 'Dividends from public sector enterprises'], ans: 2, exp: 'Disinvestment reduces government assets without creating any debt liability, making it a Non-Debt Capital Receipt.' },
+      { branch: 'public', q: 'According to the Laffer Curve, cutting tax rates can INCREASE total tax revenue only if the economy is:', opts: ['In a recession', 'Operating to the right of the revenue-maximizing tax rate (prohibitive range)', 'Operating at a 0% tax rate', 'Using a regressive tax system'], ans: 1, exp: 'Only in the prohibitive range (beyond t*) does the economic incentive effect of a tax cut outweigh the arithmetic revenue loss.' },
+      { branch: 'public', q: 'Ricardian Equivalence implies that debt-financed tax cuts fail to boost Aggregate Demand because:', opts: ['Interest rates fall to zero', 'Forward-looking households save the tax cut to pay higher future taxes', 'Central banks offset them immediately', 'Imports absorb all spending'], ans: 1, exp: 'Under Ricardian Equivalence, taxpayers treat government debt as deferred taxation and increase private saving proportionally.' },
+
+      { branch: 'international', q: 'According to David Ricardo, two nations can mutually gain from trade if they specialize based on:', opts: ['Absolute Advantage', 'Comparative Advantage (lower opportunity cost)', 'Equal wage rates', 'Trade surpluses'], ans: 1, exp: 'Even if one country is absolutely more productive in all goods, specialization by lower opportunity cost expands total output.' },
+      { branch: 'international', q: 'Remittances sent home by citizens working abroad are recorded in which part of the Balance of Payments?', opts: ['Capital Account', 'Current Account (Secondary Income / Transfers)', 'Official Reserves Account', 'Financial Account'], ans: 1, exp: 'Unilateral transfers such as worker remittances are part of the Current Account.' },
+      { branch: 'international', q: 'The Impossible Trinity (Mundell-Fleming Trilemma) states a country CANNOT simultaneously maintain:', opts: ['Low inflation, low unemployment, and high growth', 'Fixed exchange rate, free capital mobility, and independent monetary policy', 'Free trade, progressive taxes, and balanced budget', 'High FDI, low CAD, and floating currency'], ans: 1, exp: 'An open economy can choose at most two of the three: fixed FX, open capital account, and autonomous monetary policy.' },
+      { branch: 'international', q: 'The Marshall-Lerner Condition specifies when a currency depreciation will:', opts: ['Cause hyperinflation', 'Improve the country’s Trade Balance', 'Eliminate the fiscal deficit', 'Equalize factor prices'], ans: 1, exp: 'Depreciation improves the trade balance if the sum of price elasticities of demand for exports and imports exceeds 1.' },
+
+      { branch: 'development', q: 'In the Solow-Swan Growth Model, sustained long-run growth in output per worker is driven solely by:', opts: ['Higher savings rate', 'Population growth', 'Exogenous technological progress (TFP)', 'Tariff protection'], ans: 2, exp: 'Due to diminishing returns to capital, savings only raise the steady-state level; technological progress drives permanent per-capita growth.' },
+      { branch: 'development', q: 'A Gini Coefficient of 0 represents:', opts: ['Complete inequality', 'Perfect equality', 'Moderate inequality', 'Zero GDP growth'], ans: 1, exp: 'Gini = 0 means the Lorenz Curve coincides with the 45° Line of Perfect Equality.' },
+      { branch: 'development', q: 'Under the Gauss-Markov Theorem, the Ordinary Least Squares (OLS) estimator is:', opts: ['Always biased but consistent', 'BLUE (Best Linear Unbiased Estimator)', 'Valid only for time-series data', 'Immune to omitted variable bias'], ans: 1, exp: 'When classical linear regression assumptions hold, OLS has the minimum variance among all linear unbiased estimators.' },
+
+      { branch: 'thought', q: 'Amartya Sen’s Entitlement Approach argues that famines primarily result from:', opts: ['Absolute decline in global food supply', 'Loss of economic purchasing power/entitlements among vulnerable groups', 'Excessive population growth alone', 'High agricultural tariffs'], ans: 1, exp: 'Sen demonstrated that famines often occur even when aggregate food availability is adequate, because groups lose the means to acquire food.' }
+    ];
+
+    /* ==========================================================================
+       3. ACTIVE RECALL FLASHCARDS (24 Cards)
+       ========================================================================== */
+    const FLASHCARDS = [
+      { front: 'Opportunity Cost', back: 'The value of the next-best alternative forgone when making an economic choice.', tag: 'Foundations' },
+      { front: 'Giffen Good', back: 'A strongly inferior staple good with an upward-sloping demand curve because its negative income effect outweighs the substitution effect.', tag: 'Micro' },
+      { front: 'Lerner Index', back: 'L = (P − MC) / P = −1 / Ed. Measures a firm’s monopoly power from 0 (perfect competition) to 1.', tag: 'Micro' },
+      { front: 'Coase Theorem', back: 'With well-defined property rights and zero transaction costs, private bargaining yields an efficient resolution to externalities.', tag: 'Micro' },
+      { front: 'Nash Equilibrium', back: 'A strategic profile where no player can improve their payoff by unilaterally changing their own strategy.', tag: 'Micro' },
+      { front: 'GDP Deflator', back: '(Nominal GDP / Real GDP) × 100. Broadest measure of price inflation across all domestically produced final goods and services.', tag: 'Macro' },
+      { front: 'Okun’s Law', back: 'Empirical rule: a 1 percentage point increase in cyclical unemployment corresponds to roughly a 2% drop in real GDP below potential.', tag: 'Macro' },
+      { front: 'Paradox of Thrift', back: 'If everyone simultaneously tries to save more during a recession, aggregate demand and income fall, potentially leaving total savings lower.', tag: 'Macro' },
+      { front: 'IS-LM Model', back: 'Hicks-Hansen model showing simultaneous equilibrium in the Goods Market (IS) and Money Market (LM) to determine r* and Y*.', tag: 'Macro' },
+      { front: 'NAIRU', back: 'Non-Accelerating Inflation Rate of Unemployment — the natural rate of unemployment where the Long-Run Phillips Curve is vertical.', tag: 'Macro' },
+      { front: 'Fisher Equation', back: 'r ≈ i − π (Real interest rate equals Nominal interest rate minus Expected Inflation).', tag: 'Money' },
+      { front: 'Liquidity Trap', back: 'Situation at near-zero interest rates where people hoard cash, making conventional monetary policy ineffective and fiscal policy maximally effective.', tag: 'Money' },
+      { front: 'CRR vs. SLR', back: 'CRR is mandatory cash held with the Central Bank (earns no interest); SLR is mandatory liquid assets (cash, gold, govt bonds) held by banks themselves.', tag: 'Money' },
+      { front: 'Basel III LCR', back: 'Liquidity Coverage Ratio: requires banks to hold enough High-Quality Liquid Assets to survive a 30-day acute liquidity stress.', tag: 'Money' },
+      { front: 'Primary Deficit', back: 'Fiscal Deficit minus Interest Payments. Isolates current-year fiscal borrowing excluding legacy debt service.', tag: 'Public Finance' },
+      { front: 'Laffer Curve', back: 'Inverted-U curve showing that tax revenue is zero at 0% and 100% tax rates, peaking at an optimal rate t*.', tag: 'Public Finance' },
+      { front: 'Ricardian Equivalence', back: 'Proposition that debt-financed tax cuts do not raise Aggregate Demand because rational households save them for expected future taxes.', tag: 'Public Finance' },
+      { front: 'Impossible Trinity', back: 'An open economy cannot simultaneously have a Fixed Exchange Rate, Free Capital Mobility, and Independent Monetary Policy.', tag: 'International' },
+      { front: 'Marshall-Lerner Condition', back: 'Currency depreciation improves the trade balance only if the sum of export and import demand elasticities exceeds 1.', tag: 'International' },
+      { front: 'Stolper-Samuelson Theorem', back: 'Free trade raises the real income of a country’s abundant factor and lowers the real income of its scarce factor.', tag: 'International' },
+      { front: 'Gini Coefficient', back: 'Summary inequality metric derived from the Lorenz Curve: 0 = perfect equality, 1 = maximum inequality.', tag: 'Development' },
+      { front: 'Solow Residual', back: 'Total Factor Productivity (TFP): the portion of economic growth unexplained by capital or labor accumulation.', tag: 'Development' },
+      { front: 'Gauss-Markov Theorem', back: 'Under classical assumptions, the OLS estimator is BLUE — Best Linear Unbiased Estimator.', tag: 'Econometrics' },
+      { front: 'Capability Approach (Amartya Sen)', back: 'Evaluates development not by GDP alone, but by the substantive freedoms (capabilities) people have to lead lives they value.', tag: 'Thought' }
+    ];
+
+    /* ==========================================================================
+       4. MASTER FORMULA & FAMOUS CURVES CHEAT SHEET DATA
+       ========================================================================== */
+    const FAMOUS_CURVES = [
+      { name: 'Phillips Curve', axes: 'Y: Inflation (π) | X: Unemployment (u)', shape: 'Downward (SR), Vertical (LR)', meaning: 'Short-run inverse trade-off between inflation and unemployment; vanishes in the long run at NAIRU.' },
+      { name: 'Laffer Curve', axes: 'Y: Tax Revenue | X: Tax Rate (%)', shape: 'Inverted-U', meaning: 'Shows revenue peaks at an optimal tax rate t*; higher rates discourage work and reduce revenue.' },
+      { name: 'Lorenz Curve', axes: 'Y: Cumul. % Income | X: Cumul. % Pop.', shape: 'Bowed below 45° line', meaning: 'Visualizes income inequality; area between 45° line and curve determines the Gini Coefficient.' },
+      { name: 'Kuznets Curve', axes: 'Y: Inequality (Gini) | X: Per Capita Income', shape: 'Inverted-U', meaning: 'Inequality initially rises during early industrialization and falls at mature income levels.' },
+      { name: 'Engel Curve', axes: 'Y: Income | X: Quantity of Good', shape: 'Upward (Normal), Backward (Inferior)', meaning: 'Shows how household expenditure on a good changes with income (food share falls as income rises).' },
+      { name: 'J-Curve (Trade)', axes: 'Y: Trade Balance | X: Time', shape: 'Letter "J"', meaning: 'After currency depreciation, trade balance worsens initially (inelastic contracts) before improving.' },
+      { name: 'Beveridge Curve', axes: 'Y: Job Vacancy Rate | X: Unemployment Rate', shape: 'Downward-sloping convex', meaning: 'Measures labor market matching efficiency; outward shift signals higher structural mismatch.' },
+      { name: 'IS & LM Curves', axes: 'Y: Interest Rate (r) | X: Output (Y)', shape: 'IS Downward | LM Upward', meaning: 'Simultaneous equilibrium in goods and money markets; illustrates fiscal crowding out.' }
+    ];
+
+    /* ==========================================================================
+       5. APPLICATION STATE & PERSISTENCE (localStorage)
+       ========================================================================== */
+    const STORAGE_KEY = 'britannica_econ_state_v1';
+    let state = {
+      view: 'encyclopedia', // encyclopedia | topic | labs | quiz | flashcards | cheatsheet | analytics
+      activeBranch: 'ALL',
+      activeExam: 'ALL',
+      activeTopicId: null,
+      activeLab: 'supply-demand',
+      theme: 'light',
+      mastered: [],
+      bookmarks: [],
+      quizStats: { attempted: 0, correct: 0, byBranch: {} },
+      flashcardKnown: [],
+      streakDays: 1,
+      lastVisit: new Date().toDateString()
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          state = { ...state, ...saved };
+          const today = new Date().toDateString();
+          if (state.lastVisit !== today) {
+            state.streakDays = (state.streakDays || 1) + 1;
+            state.lastVisit = today;
+          }
+        }
+      } catch (e) { console.warn('Storage unavailable', e); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderProgress();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    /* ==========================================================================
+       6. THEME & HEADER PROGRESS
+       ========================================================================== */
+    const THEMES = ['light', 'sepia', 'dark'];
+    const THEME_LABELS = { light: '☀️ Light', sepia: '📜 Sepia', dark: '🌙 Dark' };
+
+    function applyTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeToggleBtn').textContent = THEME_LABELS[t];
+      saveState();
+    }
+
+    function updateHeaderProgress() {
+      const pct = Math.round((state.mastered.length / TOPICS.length) * 100);
+      document.getElementById('headerMasteryPct').textContent = pct + '%';
+      document.getElementById('headerMasteryBar').style.width = pct + '%';
+    }
+
+    /* ==========================================================================
+       7. SIDEBAR & NAVIGATION RENDERING
+       ========================================================================== */
+    function renderSidebarBranches() {
+      const container = document.getElementById('branchNavList');
+      const allCount = TOPICS.length;
+      let html = `<button class="nav-btn ${state.view === 'encyclopedia' && state.activeBranch === 'ALL' ? 'active' : ''}" onclick="selectBranch('ALL')">
+        <span>📖 All Branches</span><span class="nav-badge">${allCount}</span>
+      </button>`;
+
+      BRANCHES.forEach(b => {
+        const count = TOPICS.filter(t => t.branchId === b.id).length;
+        const isActive = state.view === 'encyclopedia' && state.activeBranch === b.id;
+        html += `<button class="nav-btn ${isActive ? 'active' : ''}" onclick="selectBranch('${b.id}')">
+          <span>${b.icon} ${b.name}</span><span class="nav-badge">${count}</span>
+        </button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function setActiveNavButtons() {
+      document.querySelectorAll('.sidebar .nav-btn[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view || (state.view === 'topic' && btn.dataset.view === 'encyclopedia'));
+      });
+      renderSidebarBranches();
+    }
+
+    function navigate(view) {
+      state.view = view;
+      setActiveNavButtons();
+      closeMobileSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectBranch(branchId) {
+      state.activeBranch = branchId;
+      state.view = 'encyclopedia';
+      setActiveNavButtons();
+      closeMobileSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTopic(topicId) {
+      state.activeTopicId = topicId;
+      state.view = 'topic';
+      setActiveNavButtons();
+      closeMobileSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('mobile-open');
+    }
+
+    /* ==========================================================================
+       8. MAIN WORKSPACE ROUTER
+       ========================================================================== */
+    function renderMain() {
+      const main = document.getElementById('mainWorkspace');
+      if (state.view === 'encyclopedia') renderEncyclopedia(main);
+      else if (state.view === 'topic') renderTopicDetail(main);
+      else if (state.view === 'labs') renderLabs(main);
+      else if (state.view === 'quiz') renderQuizView(main);
+      else if (state.view === 'flashcards') renderFlashcardsView(main);
+      else if (state.view === 'cheatsheet') renderCheatSheet(main);
+      else if (state.view === 'analytics') renderAnalytics(main);
+    }
+
+    /* ==========================================================================
+       9. VIEW: ENCYCLOPEDIA DIRECTORY
+       ========================================================================== */
+    function renderEncyclopedia(main) {
+      let filtered = TOPICS.filter(t => {
+        if (state.activeBranch !== 'ALL' && t.branchId !== state.activeBranch) return false;
+        if (state.activeExam === 'BOOKMARKED') return state.bookmarks.includes(t.id);
+        if (state.activeExam !== 'ALL' && !t.examTags.includes(state.activeExam)) return false;
+        return true;
+      });
+
+      const branchObj = BRANCHES.find(b => b.id === state.activeBranch);
+      const title = branchObj ? `${branchObj.icon} ${branchObj.name}` : 'Britannica Economics Encyclopedia';
+      const desc = branchObj ? branchObj.desc : 'Authoritative, exam-focused economics reference covering 54 core topics across 8 branches, interactive data-science models, and competitive exam prep.';
+
+      main.innerHTML = `
+        <section class="hero">
+          <h1>${title}</h1>
+          <p>${desc}</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>${TOPICS.length}</strong> Scholarly Topics</div>
+            <div class="hero-stat"><strong>${state.mastered.length}</strong> Mastered</div>
+            <div class="hero-stat"><strong>${state.bookmarks.length}</strong> Bookmarked</div>
+            <div class="hero-stat"><strong>4</strong> Interactive Labs</div>
+            <div class="hero-stat"><strong>32</strong> Exam MCQs</div>
+          </div>
+        </section>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+          <div style="font-size:0.9rem; color:var(--text-muted);">
+            Showing <strong>${filtered.length}</strong> topic${filtered.length === 1 ? '' : 's'}
+            ${state.activeExam !== 'ALL' ? `• Filter: <span class="tag">${state.activeExam}</span>` : ''}
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="navigate('labs')">📊 Open Economic Labs</button>
+            <button class="btn btn-primary" onclick="navigate('quiz')">📝 Start Exam Quiz</button>
+          </div>
+        </div>
+
+        ${filtered.length === 0 ? `<div class="card" style="text-align:center; padding:40px;">
+          <h3>No topics match this filter</h3>
+          <p style="color:var(--text-muted);">Try switching your Exam Track filter to "All" or selecting another branch.</p>
+          <button class="btn btn-primary" onclick="resetFilters()">Reset Filters</button>
+        </div>` : `
+        <div class="topic-grid">
+          ${filtered.map(t => {
+            const b = BRANCHES.find(x => x.id === t.branchId);
+            const isMastered = state.mastered.includes(t.id);
+            const isBookmarked = state.bookmarks.includes(t.id);
+            return `
+              <article class="topic-card" onclick="openTopic('${t.id}')">
+                <div>
+                  <div class="topic-card-header">
+                    <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">${b.icon} ${b.name}</span>
+                    <span style="font-size:0.9rem;">${isMastered ? '✅' : ''} ${isBookmarked ? '★' : ''}</span>
+                  </div>
+                  <h3 style="margin:6px 0;">${t.title}</h3>
+                  <p>${t.subtitle}</p>
+                </div>
+                <div class="topic-card-footer">
+                  <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                    ${t.examTags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                  </div>
+                  <span style="font-size:0.8rem; font-weight:600; color:var(--crimson);">Read →</span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>`}
+      `;
+    }
+
+    function resetFilters() {
+      state.activeBranch = 'ALL';
+      state.activeExam = 'ALL';
+      document.querySelectorAll('#examFilterRow .chip').forEach(c => c.classList.toggle('active', c.dataset.exam === 'ALL'));
+      setActiveNavButtons();
+      renderMain();
+    }
+
+    /* ==========================================================================
+       10. VIEW: TOPIC DETAIL (SCHOLARLY ARTICLE)
+       ========================================================================== */
+    function renderTopicDetail(main) {
+      const topic = TOPICS.find(t => t.id === state.activeTopicId) || TOPICS[0];
+      const branch = BRANCHES.find(b => b.id === topic.branchId);
+      const isMastered = state.mastered.includes(topic.id);
+      const isBookmarked = state.bookmarks.includes(topic.id);
+
+      const idx = TOPICS.findIndex(t => t.id === topic.id);
+      const prevTopic = idx > 0 ? TOPICS[idx - 1] : null;
+      const nextTopic = idx < TOPICS.length - 1 ? TOPICS[idx + 1] : null;
+
+      main.innerHTML = `
+        <div class="article-wrap">
+          <nav class="breadcrumb">
+            <a onclick="selectBranch('ALL')">Encyclopedia</a> /
+            <a onclick="selectBranch('${branch.id}')">${branch.name}</a> /
+            <span>${topic.title}</span>
+          </nav>
+
+          <article class="card">
+            <header class="article-header">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <span class="tag">${branch.icon} ${branch.name}</span>
+                ${topic.examTags.map(tag => `<span class="tag tag-crimson">${tag}</span>`).join('')}
+                ${isMastered ? `<span class="tag tag-emerald">✓ Mastered</span>` : ''}
+              </div>
+              <h1>${topic.title}</h1>
+              <p class="article-subtitle">${topic.subtitle}</p>
+              <div class="article-actions">
+                <button class="btn ${isMastered ? 'btn-success' : 'btn-primary'}" onclick="toggleMastered('${topic.id}')">
+                  ${isMastered ? '✅ Mastered' : '☐ Mark as Mastered'}
+                </button>
+                <button class="btn ${isBookmarked ? 'btn-gold' : ''}" onclick="toggleBookmark('${topic.id}')">
+                  ${isBookmarked ? '★ Bookmarked' : '☆ Bookmark'}
+                </button>
+                <button class="btn" onclick="window.print()">🖨️ Print Article</button>
+              </div>
+            </header>
+
+            <section class="article-section">
+              <h2>1. Scholarly Overview</h2>
+              <p style="font-size:1.02rem;">${topic.overview}</p>
+            </section>
+
+            <section class="article-section">
+              <h2>2. Core Concepts, Mechanisms &amp; Examples</h2>
+              <ul style="padding-left:20px;">
+                ${topic.concepts.map(c => `<li style="margin-bottom:10px;">${c}</li>`).join('')}
+              </ul>
+            </section>
+
+            <section class="article-section">
+              <h2>3. Key Formulas &amp; Mathematical Expressions</h2>
+              ${topic.formulas.map(f => `
+                <div class="formula-box">
+                  <div class="formula-label">${f.label}</div>
+                  <div class="formula-expr">${f.expr}</div>
+                  <div class="formula-note">${f.note}</div>
+                </div>
+              `).join('')}
+            </section>
+
+            <section class="article-section">
+              <div class="exam-callout">
+                <h3>🎯 High-Yield Competitive Exam Notes (UPSC / UGC-NET / AP / GRE)</h3>
+                <ul>
+                  ${topic.examNotes.map(n => `<li>${n}</li>`).join('')}
+                </ul>
+              </div>
+            </section>
+
+            <section class="article-section" style="margin-bottom:0;">
+              <h2>4. Related Topics</h2>
+              <div class="related-links">
+                ${topic.related.map(rid => {
+                  const rt = TOPICS.find(x => x.id === rid);
+                  return rt ? `<button class="related-pill" onclick="openTopic('${rt.id}')">↗ ${rt.title}</button>` : '';
+                }).join('')}
+              </div>
+            </section>
+          </article>
+
+          <div style="display:flex; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
+            ${prevTopic ? `<button class="btn" onclick="openTopic('${prevTopic.id}')">← ${prevTopic.title}</button>` : '<div></div>'}
+            ${nextTopic ? `<button class="btn btn-primary" onclick="openTopic('${nextTopic.id}')">${nextTopic.title} →</button>` : '<div></div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleMastered(id) {
+      const i = state.mastered.indexOf(id);
+      if (i >= 0) { state.mastered.splice(i, 1); showToast('Removed from Mastered topics'); }
+      else { state.mastered.push(id); showToast('Marked as Mastered! Great progress.'); }
+      saveState();
+      renderMain();
+    }
+
+    function toggleBookmark(id) {
+      const i = state.bookmarks.indexOf(id);
+      if (i >= 0) { state.bookmarks.splice(i, 1); showToast('Bookmark removed'); }
+      else { state.bookmarks.push(id); showToast('Saved to Bookmarks'); }
+      saveState();
+      renderMain();
+    }
+
+    /* ==========================================================================
+       11. VIEW: INTERACTIVE ECONOMIC LABS (4 Real-Time SVG/Canvas Simulators)
+       ========================================================================== */
+    function renderLabs(main) {
+      main.innerHTML = `
+        <h1 style="margin-bottom:6px;">📊 Interactive Economic Labs</h1>
+        <p style="color:var(--text-muted); margin-top:0; margin-bottom:18px;">Manipulate real-time parameters to visualize microeconomic welfare, macroeconomic equilibrium, inequality metrics, and multiplier dynamics.</p>
+
+        <div class="tabs">
+          <button class="tab-btn ${state.activeLab === 'supply-demand' ? 'active' : ''}" onclick="switchLab('supply-demand')">1. Supply &amp; Demand Equilibrium</button>
+          <button class="tab-btn ${state.activeLab === 'is-lm' ? 'active' : ''}" onclick="switchLab('is-lm')">2. IS-LM Policy Simulator</button>
+          <button class="tab-btn ${state.activeLab === 'lorenz' ? 'active' : ''}" onclick="switchLab('lorenz')">3. Lorenz Curve &amp; Gini</button>
+          <button class="tab-btn ${state.activeLab === 'multiplier' ? 'active' : ''}" onclick="switchLab('multiplier')">4. Keynesian &amp; Money Multiplier</button>
+        </div>
+
+        <div id="labContainer"></div>
+      `;
+
+      if (state.activeLab === 'supply-demand') mountSupplyDemandLab();
+      else if (state.activeLab === 'is-lm') mountISLMLab();
+      else if (state.activeLab === 'lorenz') mountLorenzLab();
+      else if (state.activeLab === 'multiplier') mountMultiplierLab();
+    }
+
+    function switchLab(labId) {
+      state.activeLab = labId;
+      renderMain();
+    }
+
+    // --- LAB 1: SUPPLY & DEMAND EQUILIBRIUM ---
+    function mountSupplyDemandLab() {
+      const c = document.getElementById('labContainer');
+      c.innerHTML = `
+        <div class="lab-grid">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Market Controls</h3>
+            <div class="control-group">
+              <div class="control-label"><span>Demand Shift (a)</span><span class="val" id="sd_dVal">100</span></div>
+              <input type="range" id="sd_dShift" min="60" max="140" value="100" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Supply Shift (c)</span><span class="val" id="sd_sVal">10</span></div>
+              <input type="range" id="sd_sShift" min="-20" max="40" value="10" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Demand Slope (Elasticity)</span><span class="val" id="sd_bVal">1.0</span></div>
+              <input type="range" id="sd_bSlope" min="0.5" max="2.0" step="0.1" value="1.0" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Per-Unit Excise Tax ($)</span><span class="val" id="sd_tVal">0</span></div>
+              <input type="range" id="sd_tax" min="0" max="35" value="0" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Price Control</span><span class="val" id="sd_pcVal">None</span></div>
+              <select id="sd_pcType" style="width:100%; padding:7px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface);">
+                <option value="none">No Price Control (Free Market)</option>
+                <option value="ceiling">Binding Price Ceiling (P = 35)</option>
+                <option value="floor">Binding Price Floor (P = 75)</option>
+              </select>
+            </div>
+            <button class="btn" style="width:100%;" onclick="mountSupplyDemandLab()">↺ Reset Parameters</button>
+          </div>
+
+          <div class="card">
+            <svg id="sdSvg" class="svg-stage" viewBox="0 0 560 360"></svg>
+            <div class="kpi-row" id="sdKpis"></div>
+          </div>
+        </div>
+      `;
+
+      const update = () => {
+        const a = +document.getElementById('sd_dShift').value;
+        const c = +document.getElementById('sd_sShift').value;
+        const b = +document.getElementById('sd_bSlope').value;
+        const tax = +document.getElementById('sd_tax').value;
+        const pcType = document.getElementById('sd_pcType').value;
+
+        document.getElementById('sd_dVal').textContent = a;
+        document.getElementById('sd_sVal').textContent = c;
+        document.getElementById('sd_bVal').textContent = b.toFixed(1);
+        document.getElementById('sd_tVal').textContent = '$' + tax;
+        document.getElementById('sd_pcVal').textContent = pcType === 'none' ? 'None' : (pcType === 'ceiling' ? 'Ceiling $35' : 'Floor $75');
+
+        // Demand: P = a - b*Q  |  Supply: P = c + 1.0*Q
+        const dSlope = b, sSlope = 1.0;
+        const qEq = Math.max(0, (a - c) / (dSlope + sSlope));
+        const pEq = c + sSlope * qEq;
+
+        // With Tax: P_buyer - P_seller = tax => a - b*Q = c + s*Q + tax
+        let qTrade = Math.max(0, (a - c - tax) / (dSlope + sSlope));
+        let pBuyer = a - dSlope * qTrade;
+        let pSeller = c + sSlope * qTrade;
+
+        if (pcType === 'ceiling' && 35 < pEq) {
+          pBuyer = 35; pSeller = 35;
+          qTrade = Math.max(0, Math.min((35 - c) / sSlope, (a - 35) / dSlope));
+        } else if (pcType === 'floor' && 75 > pEq) {
+          pBuyer = 75; pSeller = 75;
+          qTrade = Math.max(0, Math.min((a - 75) / dSlope, (75 - c) / sSlope));
+        }
+
+        const cs = Math.max(0, 0.5 * (a - pBuyer) * qTrade);
+        const ps = Math.max(0, 0.5 * (pSeller - Math.max(0, c)) * qTrade);
+        const taxRev = pcType === 'none' ? tax * qTrade : 0;
+        const dwl = Math.max(0, 0.5 * ((a - dSlope * qTrade) - (c + sSlope * qTrade)) * (qEq - qTrade));
+
+        // Map Q [0..120] -> x [60..520], P [0..150] -> y [310..30]
+        const mx = q => 60 + (q / 120) * 460;
+        const my = p => 310 - (p / 150) * 280;
+
+        const svg = document.getElementById('sdSvg');
+        const qMaxD = Math.min(120, a / dSlope);
+        const pAt120D = Math.max(0, a - dSlope * 120);
+        const pAt120S = Math.min(150, c + sSlope * 120);
+        const qAt150S = Math.min(120, (150 - c) / sSlope);
+
+        svg.innerHTML = `
+          <!-- Grid & Axes -->
+          <line x1="60" y1="30" x2="60" y2="310" stroke="var(--border-strong)" stroke-width="2"/>
+          <line x1="60" y1="310" x2="520" y2="310" stroke="var(--border-strong)" stroke-width="2"/>
+          <text x="16" y="170" fill="var(--text-muted)" font-size="12" font-weight="700" transform="rotate(-90 16 170)">Price (P)</text>
+          <text x="270" y="346" fill="var(--text-muted)" font-size="12" font-weight="700">Quantity (Q)</text>
+
+          <!-- Consumer Surplus -->
+          <polygon points="${mx(0)},${my(a)} ${mx(qTrade)},${my(pBuyer)} ${mx(0)},${my(pBuyer)}" fill="rgba(20, 108, 67, 0.22)" />
+          <!-- Producer Surplus -->
+          <polygon points="${mx(0)},${my(Math.max(0,c))} ${mx(qTrade)},${my(pSeller)} ${mx(0)},${my(pSeller)}" fill="rgba(197, 155, 39, 0.25)" />
+          <!-- Tax Revenue -->
+          ${tax > 0 && pcType === 'none' ? `<rect x="${mx(0)}" y="${my(pBuyer)}" width="${mx(qTrade)-mx(0)}" height="${my(pSeller)-my(pBuyer)}" fill="rgba(11, 37, 69, 0.18)" />` : ''}
+          <!-- Deadweight Loss -->
+          ${qTrade < qEq ? `<polygon points="${mx(qTrade)},${my(a - dSlope*qTrade)} ${mx(qEq)},${my(pEq)} ${mx(qTrade)},${my(c + sSlope*qTrade)}" fill="rgba(139, 30, 63, 0.35)" />` : ''}
+
+          <!-- Demand Curve -->
+          <line x1="${mx(0)}" y1="${my(a)}" x2="${mx(qMaxD)}" y2="${my(pAt120D)}" stroke="#0B2545" stroke-width="3"/>
+          <text x="${mx(qMaxD)-18}" y="${my(pAt120D)-8}" fill="#0B2545" font-size="13" font-weight="700">D</text>
+
+          <!-- Supply Curve -->
+          <line x1="${mx(0)}" y1="${my(Math.max(0,c))}" x2="${mx(qAt150S)}" y2="${my(Math.min(150, c + sSlope*qAt150S))}" stroke="#8B1E3F" stroke-width="3"/>
+          <text x="${mx(qAt150S)-18}" y="${my(Math.min(150, c + sSlope*qAt150S))+18}" fill="#8B1E3F" font-size="13" font-weight="700">S</text>
+
+          <!-- Price Control Line -->
+          ${pcType !== 'none' ? `<line x1="60" y1="${my(pBuyer)}" x2="520" y2="${my(pBuyer)}" stroke="#C59B27" stroke-width="2" stroke-dasharray="6,4"/>` : ''}
+
+          <!-- Equilibrium Dot -->
+          <circle cx="${mx(qEq)}" cy="${my(pEq)}" r="5" fill="#0B2545" stroke="#fff" stroke-width="2"/>
+          <text x="${mx(qEq)+8}" y="${my(pEq)-6}" fill="var(--text-heading)" font-size="11" font-weight="700">E*(${qEq.toFixed(1)}, $${pEq.toFixed(1)})</text>
+        `;
+
+        document.getElementById('sdKpis').innerHTML = `
+          <div class="kpi-box"><div class="kpi-title">Equilibrium P*</div><div class="kpi-value">$${pEq.toFixed(1)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Traded Qty Q</div><div class="kpi-value">${qTrade.toFixed(1)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Consumer Surplus</div><div class="kpi-value" style="color:var(--emerald);">$${cs.toFixed(0)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Producer Surplus</div><div class="kpi-value" style="color:var(--gold);">$${ps.toFixed(0)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Tax Revenue</div><div class="kpi-value">$${taxRev.toFixed(0)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Deadweight Loss</div><div class="kpi-value" style="color:var(--crimson);">$${dwl.toFixed(0)}</div></div>
+        `;
+      };
+
+      ['sd_dShift', 'sd_sShift', 'sd_bSlope', 'sd_tax', 'sd_pcType'].forEach(id => {
+        document.getElementById(id).addEventListener('input', update);
+      });
+      update();
+    }
+
+    // --- LAB 2: IS-LM POLICY SIMULATOR ---
+    function mountISLMLab() {
+      const c = document.getElementById('labContainer');
+      c.innerHTML = `
+        <div class="lab-grid">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Macro Policy Levers</h3>
+            <div class="control-group">
+              <div class="control-label"><span>Govt Spending (G)</span><span class="val" id="lm_gVal">200</span></div>
+              <input type="range" id="lm_G" min="100" max="350" value="200" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Lump-Sum Taxes (T)</span><span class="val" id="lm_tVal">150</span></div>
+              <input type="range" id="lm_T" min="50" max="300" value="150" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Money Supply (M)</span><span class="val" id="lm_mVal">500</span></div>
+              <input type="range" id="lm_M" min="300" max="800" value="500" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Price Level (P)</span><span class="val" id="lm_pVal">1.0</span></div>
+              <input type="range" id="lm_P" min="0.7" max="1.6" step="0.05" value="1.0" />
+            </div>
+            <button class="btn" style="width:100%;" onclick="mountISLMLab()">↺ Reset to Baseline</button>
+          </div>
+
+          <div class="card">
+            <svg id="islmSvg" class="svg-stage" viewBox="0 0 560 360"></svg>
+            <div class="kpi-row" id="islmKpis"></div>
+          </div>
+        </div>
+      `;
+
+      const update = () => {
+        const G = +document.getElementById('lm_G').value;
+        const T = +document.getElementById('lm_T').value;
+        const M = +document.getElementById('lm_M').value;
+        const P = +document.getElementById('lm_P').value;
+
+        document.getElementById('lm_gVal').textContent = G;
+        document.getElementById('lm_tVal').textContent = T;
+        document.getElementById('lm_mVal').textContent = M;
+        document.getElementById('lm_pVal').textContent = P.toFixed(2);
+
+        // Model: IS: Y = 2.5*(150 + G - 0.6*T) - 25*r   |  LM: M/P = 0.5*Y - 25*r => r = (0.5*Y - M/P)/25
+        const isInt = 2.5 * (150 + G - 0.6 * T);
+        const mp = M / P;
+        // Solve: Y = isInt - (0.5*Y - mp) => 1.5*Y = isInt + mp
+        const yEq = (isInt + mp) / 1.5;
+        const rEq = Math.max(0.5, (0.5 * yEq - mp) / 25);
+
+        // Baseline (G=200, T=150, M=500, P=1.0)
+        const baseIsInt = 2.5 * (150 + 200 - 90);
+        const baseY = (baseIsInt + 500) / 1.5;
+        const baseR = (0.5 * baseY - 500) / 25;
+        const crowdingOut = Math.max(0, (rEq - baseR) * 25);
+
+        const mx = y => 60 + ((y - 300) / 900) * 460;
+        const my = r => 310 - (r / 15) * 270;
+
+        const svg = document.getElementById('islmSvg');
+        svg.innerHTML = `
+          <line x1="60" y1="30" x2="60" y2="310" stroke="var(--border-strong)" stroke-width="2"/>
+          <line x1="60" y1="310" x2="520" y2="310" stroke="var(--border-strong)" stroke-width="2"/>
+          <text x="16" y="175" fill="var(--text-muted)" font-size="12" font-weight="700" transform="rotate(-90 16 175)">Interest Rate (r %)</text>
+          <text x="255" y="346" fill="var(--text-muted)" font-size="12" font-weight="700">Real Output (Y)</text>
+
+          <!-- Baseline Dashed -->
+          <line x1="${mx(baseIsInt - 25*14)}" y1="${my(14)}" x2="${mx(baseIsInt - 25*1)}" y2="${my(1)}" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5,5"/>
+          <line x1="${mx(2*(500 + 25*1))}" y1="${my(1)}" x2="${mx(2*(500 + 25*14))}" y2="${my(14)}" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+          <!-- Current IS Curve -->
+          <line x1="${mx(isInt - 25*14)}" y1="${my(14)}" x2="${mx(isInt - 25*1)}" y2="${my(1)}" stroke="#0B2545" stroke-width="3"/>
+          <text x="${mx(isInt - 25*2)+6}" y="${my(2)}" fill="#0B2545" font-size="13" font-weight="700">IS</text>
+
+          <!-- Current LM Curve -->
+          <line x1="${mx(2*(mp + 25*1))}" y1="${my(1)}" x2="${mx(2*(mp + 25*14))}" y2="${my(14)}" stroke="#8B1E3F" stroke-width="3"/>
+          <text x="${mx(2*(mp + 25*13))-24}" y="${my(13)}" fill="#8B1E3F" font-size="13" font-weight="700">LM</text>
+
+          <!-- Equilibrium -->
+          <circle cx="${mx(yEq)}" cy="${my(rEq)}" r="6" fill="#C59B27" stroke="#0B2545" stroke-width="2"/>
+          <text x="${mx(yEq)+10}" y="${my(rEq)-6}" fill="var(--text-heading)" font-size="12" font-weight="700">E*(Y=${yEq.toFixed(0)}, r=${rEq.toFixed(1)}%)</text>
+        `;
+
+        document.getElementById('islmKpis').innerHTML = `
+          <div class="kpi-box"><div class="kpi-title">Equilibrium Y*</div><div class="kpi-value">${yEq.toFixed(0)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Interest Rate r*</div><div class="kpi-value">${rEq.toFixed(2)}%</div></div>
+          <div class="kpi-box"><div class="kpi-title">Real Money (M/P)</div><div class="kpi-value">${mp.toFixed(0)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Crowding Out</div><div class="kpi-value" style="color:var(--crimson);">${crowdingOut.toFixed(1)}</div></div>
+        `;
+      };
+
+      ['lm_G', 'lm_T', 'lm_M', 'lm_P'].forEach(id => document.getElementById(id).addEventListener('input', update));
+      update();
+    }
+
+    // --- LAB 3: LORENZ CURVE & GINI COEFFICIENT ---
+    function mountLorenzLab() {
+      const c = document.getElementById('labContainer');
+      c.innerHTML = `
+        <div class="lab-grid">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">Income Quintiles (Raw Income)</h3>
+            ${[1,2,3,4,5].map((q, i) => `
+              <div class="control-group">
+                <div class="control-label"><span>Quintile ${q} (${i*20}–${(i+1)*20}%)</span><span class="val" id="qVal${q}">${[5,10,16,24,45][i]}</span></div>
+                <input type="range" id="qIn${q}" min="1" max="100" value="${[5,10,16,24,45][i]}" />
+              </div>
+            `).join('')}
+            <button class="btn" style="width:100%;" onclick="mountLorenzLab()">↺ Reset Distribution</button>
+          </div>
+
+          <div class="card">
+            <svg id="lorenzSvg" class="svg-stage" viewBox="0 0 480 360"></svg>
+            <div class="kpi-row" id="lorenzKpis"></div>
+          </div>
+        </div>
+      `;
+
+      const update = () => {
+        const raw = [1,2,3,4,5].map(q => {
+          const v = +document.getElementById('qIn' + q).value;
+          document.getElementById('qVal' + q).textContent = v;
+          return v;
+        }).sort((a, b) => a - b);
+
+        const total = raw.reduce((s, x) => s + x, 0);
+        const shares = raw.map(x => x / total);
+        let cumY = [0];
+        shares.forEach(s => cumY.push(cumY[cumY.length - 1] + s));
+
+        // Trapezoidal area under Lorenz curve (B)
+        let areaB = 0;
+        for (let i = 0; i < 5; i++) {
+          areaB += 0.5 * (cumY[i] + cumY[i + 1]) * 0.2;
+        }
+        const gini = Math.max(0, Math.min(1, 1 - 2 * areaB));
+
+        const mx = p => 60 + p * 360;
+        const my = p => 310 - p * 270;
+        const pts = cumY.map((y, i) => `${mx(i * 0.2)},${my(y)}`).join(' ');
+
+        document.getElementById('lorenzSvg').innerHTML = `
+          <line x1="60" y1="40" x2="60" y2="310" stroke="var(--border-strong)" stroke-width="2"/>
+          <line x1="60" y1="310" x2="420" y2="310" stroke="var(--border-strong)" stroke-width="2"/>
+          <text x="16" y="185" fill="var(--text-muted)" font-size="11" font-weight="700" transform="rotate(-90 16 185)">Cumulative % Income</text>
+          <text x="180" y="346" fill="var(--text-muted)" font-size="11" font-weight="700">Cumulative % Population</text>
+
+          <!-- Inequality Area A -->
+          <polygon points="${mx(0)},${my(0)} ${pts} ${mx(1)},${my(1)}" fill="rgba(197, 155, 39, 0.28)" />
+          <!-- Line of Perfect Equality -->
+          <line x1="${mx(0)}" y1="${my(0)}" x2="${mx(1)}" y2="${my(1)}" stroke="#0B2545" stroke-width="2" stroke-dasharray="6,4"/>
+          <!-- Lorenz Curve -->
+          <polyline points="${pts}" fill="none" stroke="#8B1E3F" stroke-width="3.5"/>
+          ${cumY.map((y, i) => `<circle cx="${mx(i*0.2)}" cy="${my(y)}" r="4" fill="#8B1E3F"/>`).join('')}
+        `;
+
+        document.getElementById('lorenzKpis').innerHTML = `
+          <div class="kpi-box"><div class="kpi-title">Gini Coefficient</div><div class="kpi-value" style="color:var(--crimson);">${gini.toFixed(3)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Bottom 20% Share</div><div class="kpi-value">${(shares[0]*100).toFixed(1)}%</div></div>
+          <div class="kpi-box"><div class="kpi-title">Top 20% Share</div><div class="kpi-value">${(shares[4]*100).toFixed(1)}%</div></div>
+          <div class="kpi-box"><div class="kpi-title">Top/Bottom Ratio</div><div class="kpi-value">${(shares[4]/shares[0]).toFixed(1)}x</div></div>
+        `;
+      };
+
+      [1,2,3,4,5].forEach(q => document.getElementById('qIn' + q).addEventListener('input', update));
+      update();
+    }
+
+    // --- LAB 4: KEYNESIAN & MONEY MULTIPLIER ---
+    function mountMultiplierLab() {
+      const c = document.getElementById('labContainer');
+      c.innerHTML = `
+        <div class="lab-grid">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Multiplier Parameters</h3>
+            <div class="control-group">
+              <div class="control-label"><span>Initial Injection ($)</span><span class="val" id="m_injVal">$100</span></div>
+              <input type="range" id="m_inj" min="50" max="500" step="50" value="100" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Marginal Propensity to Consume (MPC)</span><span class="val" id="m_mpcVal">0.75</span></div>
+              <input type="range" id="m_mpc" min="0.2" max="0.9" step="0.05" value="0.75" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Reserve Requirement Ratio (RRR)</span><span class="val" id="m_rrrVal">20%</span></div>
+              <input type="range" id="m_rrr" min="5" max="50" step="5" value="20" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-bottom:8px;">Iterative Spending Rounds (First 8 Rounds)</h4>
+            <svg id="multSvg" class="svg-stage" viewBox="0 0 540 260"></svg>
+            <div class="kpi-row" id="multKpis"></div>
+          </div>
+        </div>
+      `;
+
+      const update = () => {
+        const inj = +document.getElementById('m_inj').value;
+        const mpc = +document.getElementById('m_mpc').value;
+        const rrr = +document.getElementById('m_rrr').value / 100;
+
+        document.getElementById('m_injVal').textContent = '$' + inj;
+        document.getElementById('m_mpcVal').textContent = mpc.toFixed(2);
+        document.getElementById('m_rrrVal').textContent = Math.round(rrr * 100) + '%';
+
+        const kFiscal = 1 / (1 - mpc);
+        const kMoney = 1 / rrr;
+        const rounds = Array.from({ length: 8 }, (_, i) => inj * Math.pow(mpc, i));
+        const maxVal = rounds[0];
+
+        document.getElementById('multSvg').innerHTML = `
+          <line x1="40" y1="220" x2="520" y2="220" stroke="var(--border-strong)" stroke-width="2"/>
+          ${rounds.map((val, i) => {
+            const h = (val / maxVal) * 175;
+            const x = 55 + i * 58;
+            const y = 220 - h;
+            return `
+              <rect x="${x}" y="${y}" width="38" height="${h}" rx="4" fill="${i === 0 ? '#0B2545' : '#C59B27'}" />
+              <text x="${x + 19}" y="${y - 6}" text-anchor="middle" fill="var(--text-heading)" font-size="11" font-weight="700">$${val.toFixed(0)}</text>
+              <text x="${x + 19}" y="240" text-anchor="middle" fill="var(--text-muted)" font-size="11">R${i + 1}</text>
+            `;
+          }).join('')}
+        `;
+
+        document.getElementById('multKpis').innerHTML = `
+          <div class="kpi-box"><div class="kpi-title">Fiscal Multiplier</div><div class="kpi-value">${kFiscal.toFixed(2)}x</div></div>
+          <div class="kpi-box"><div class="kpi-title">Total GDP Impact</div><div class="kpi-value" style="color:var(--emerald);">$${(inj * kFiscal).toFixed(0)}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Money Multiplier</div><div class="kpi-value">${kMoney.toFixed(2)}x</div></div>
+          <div class="kpi-box"><div class="kpi-title">Max Credit Created</div><div class="kpi-value" style="color:var(--gold);">$${(inj * kMoney).toFixed(0)}</div></div>
+        `;
+      };
+
+      ['m_inj', 'm_mpc', 'm_rrr'].forEach(id => document.getElementById(id).addEventListener('input', update));
+      update();
+    }
+
+    /* ==========================================================================
+       12. VIEW: COMPETITIVE EXAM SIMULATOR (MCQ ENGINE)
+       ========================================================================== */
+    let quizSession = null;
+
+    function renderQuizView(main) {
+      if (!quizSession) {
+        main.innerHTML = `
+          <div class="card" style="max-width:740px; margin:0 auto;">
+            <h1>📝 Competitive Exam Simulator</h1>
+            <p style="color:var(--text-muted);">Test your mastery with 32 high-yield UPSC, UGC-NET, AP/IB, and GRE Economics questions with instant detailed explanations.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0;">
+              <div>
+                <label style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:6px;">Select Branch</label>
+                <select id="quizBranchSel" style="width:100%; padding:9px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface);">
+                  <option value="ALL">All 8 Branches (32 Questions)</option>
+                  ${BRANCHES.map(b => `<option value="${b.id}">${b.icon} ${b.name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:6px;">Exam Mode</label>
+                <select id="quizModeSel" style="width:100%; padding:9px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface);">
+                  <option value="practice">Practice Mode (Untimed)</option>
+                  <option value="timed">Timed Mode (60s per question)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">▶ Start Exam Session</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (quizSession.finished) {
+        const pct = Math.round((quizSession.score / quizSession.questions.length) * 100);
+        main.innerHTML = `
+          <div class="card" style="max-width:760px; margin:0 auto;">
+            <h1>Exam Session Complete</h1>
+            <div class="kpi-row" style="margin-bottom:20px;">
+              <div class="kpi-box"><div class="kpi-title">Score</div><div class="kpi-value">${quizSession.score} / ${quizSession.questions.length}</div></div>
+              <div class="kpi-box"><div class="kpi-title">Accuracy</div><div class="kpi-value" style="color:${pct >= 70 ? 'var(--emerald)' : 'var(--crimson)'};">${pct}%</div></div>
+              <div class="kpi-box"><div class="kpi-title">Missed</div><div class="kpi-value">${quizSession.missed.length}</div></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              ${quizSession.missed.length > 0 ? `<button class="btn btn-crimson" onclick="retryMissedQuiz()">↺ Retry ${quizSession.missed.length} Missed Questions</button>` : ''}
+              <button class="btn btn-primary" onclick="quizSession=null; renderMain();">New Exam Setup</button>
+              <button class="btn" onclick="navigate('analytics')">📈 View Full Analytics</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizSession.questions[quizSession.idx];
+      const b = BRANCHES.find(x => x.id === q.branch);
+      main.innerHTML = `
+        <div class="card" style="max-width:780px; margin:0 auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <span class="tag">${b.icon} ${b.name}</span>
+            <span style="font-size:0.86rem; font-weight:700;">Question ${quizSession.idx + 1} of ${quizSession.questions.length}</span>
+            ${quizSession.timed ? `<span class="tag tag-crimson" id="quizTimerDisplay">⏱ ${quizSession.timeLeft}s</span>` : ''}
+          </div>
+          <h2 style="font-size:1.22rem; margin-bottom:18px;">${q.q}</h2>
+          <div>
+            ${q.opts.map((opt, i) => {
+              let cls = 'quiz-option';
+              if (quizSession.answered !== null) {
+                if (i === q.ans) cls += ' correct';
+                else if (i === quizSession.answered) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${quizSession.answered !== null ? 'disabled' : ''} onclick="answerQuiz(${i})">
+                <strong>${String.fromCharCode(65 + i)}.</strong> <span>${opt}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          ${quizSession.answered !== null ? `
+            <div class="exam-callout" style="margin-top:14px;">
+              <strong>${quizSession.answered === q.ans ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.exp}
+            </div>
+            <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary" onclick="nextQuizQuestion()">${quizSession.idx + 1 < quizSession.questions.length ? 'Next Question →' : 'Finish & View Score'}</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function startQuiz(customQuestions) {
+      clearInterval(window._quizTimer);
+      const branch = customQuestions ? 'CUSTOM' : document.getElementById('quizBranchSel').value;
+      const timed = customQuestions ? false : document.getElementById('quizModeSel').value === 'timed';
+      const pool = customQuestions || QUIZ_BANK.filter(q => branch === 'ALL' || q.branch === branch);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+
+      quizSession = { questions: shuffled, idx: 0, score: 0, missed: [], answered: null, finished: false, timed, timeLeft: shuffled.length * 60 };
+      if (timed) {
+        window._quizTimer = setInterval(() => {
+          if (!quizSession || quizSession.finished) return clearInterval(window._quizTimer);
+          quizSession.timeLeft--;
+          const el = document.getElementById('quizTimerDisplay');
+          if (el) el.textContent = '⏱ ' + quizSession.timeLeft + 's';
+          if (quizSession.timeLeft <= 0) { quizSession.finished = true; clearInterval(window._quizTimer); renderMain(); }
+        }, 1000);
+      }
+      renderMain();
+    }
+
+    function answerQuiz(choice) {
+      const q = quizSession.questions[quizSession.idx];
+      quizSession.answered = choice;
+      state.quizStats.attempted++;
+      if (!state.quizStats.byBranch[q.branch]) state.quizStats.byBranch[q.branch] = { att: 0, cor: 0 };
+      state.quizStats.byBranch[q.branch].att++;
+
+      if (choice === q.ans) {
+        quizSession.score++;
+        state.quizStats.correct++;
+        state.quizStats.byBranch[q.branch].cor++;
+      } else {
+        quizSession.missed.push(q);
+      }
+      saveState();
+      renderMain();
+    }
+
+    function nextQuizQuestion() {
+      if (quizSession.idx + 1 < quizSession.questions.length) {
+        quizSession.idx++;
+        quizSession.answered = null;
+      } else {
+        quizSession.finished = true;
+        clearInterval(window._quizTimer);
+      }
+      renderMain();
+    }
+
+    function retryMissedQuiz() {
+      startQuiz(quizSession.missed);
+    }
+
+    /* ==========================================================================
+       13. VIEW: ACTIVE RECALL FLASHCARDS
+       ========================================================================== */
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function renderFlashcardsView(main) {
+      const card = FLASHCARDS[fcIndex];
+      const isKnown = state.flashcardKnown.includes(fcIndex);
+
+      main.innerHTML = `
+        <div style="max-width:680px; margin:0 auto; text-align:center;">
+          <h1>🃏 Active Recall Flashcards</h1>
+          <p style="color:var(--text-muted);">Click the card to flip. Track your spaced-repetition mastery (${state.flashcardKnown.length}/${FLASHCARDS.length} known).</p>
+
+          <div class="flashcard-scene">
+            <div class="flashcard ${fcFlipped ? 'flipped' : ''}" onclick="fcFlipped=!fcFlipped; renderMain();">
+              <div class="flashcard-face">
+                <span class="tag" style="margin-bottom:14px;">${card.tag} • Card ${fcIndex + 1}/${FLASHCARDS.length}</span>
+                <h2 style="font-size:1.65rem; margin:0;">${card.front}</h2>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:18px;">Click to reveal definition</p>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="tag tag-emerald" style="margin-bottom:12px;">Answer</span>
+                <p style="font-size:1.08rem; font-weight:500; margin:0;">${card.back}</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+            <button class="btn" onclick="fcIndex=(fcIndex-1+FLASHCARDS.length)%FLASHCARDS.length; fcFlipped=false; renderMain();">← Previous</button>
+            <button class="btn ${isKnown ? 'btn-success' : 'btn-gold'}" onclick="toggleFlashcardKnown(${fcIndex})">${isKnown ? '✅ Known' : '✓ I Know This'}</button>
+            <button class="btn btn-primary" onclick="fcIndex=(fcIndex+1)%FLASHCARDS.length; fcFlipped=false; renderMain();">Next Card →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFlashcardKnown(idx) {
+      const i = state.flashcardKnown.indexOf(idx);
+      if (i >= 0) state.flashcardKnown.splice(i, 1);
+      else state.flashcardKnown.push(idx);
+      saveState();
+      renderMain();
+    }
+
+    /* ==========================================================================
+       14. VIEW: MASTER FORMULA & CURVES CHEAT SHEET
+       ========================================================================== */
+    function renderCheatSheet(main) {
+      main.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+          <div>
+            <h1 style="margin-bottom:4px;">📐 Master Formula &amp; Famous Curves Cheat Sheet</h1>
+            <p style="margin:0; color:var(--text-muted);">High-yield quick reference for last-minute competitive exam revision.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ Print Cheat Sheet</button>
+        </div>
+
+        <div class="card" style="margin-bottom:22px; overflow-x:auto;">
+          <h2>Essential Economic Curves</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Curve</th><th>Axes</th><th>Shape</th><th>Key Exam Insight</th></tr>
+            </thead>
+            <tbody>
+              ${FAMOUS_CURVES.map(c => `
+                <tr>
+                  <td><strong>${c.name}</strong></td>
+                  <td style="font-family:var(--font-mono); font-size:0.82rem;">${c.axes}</td>
+                  <td><span class="tag">${c.shape}</span></td>
+                  <td>${c.meaning}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Core Mathematical Identities &amp; Multipliers</h2>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px;">
+            ${TOPICS.slice(0, 18).map(t => t.formulas[0] ? `
+              <div class="formula-box" style="margin:0; cursor:pointer;" onclick="openTopic('${t.id}')">
+                <div class="formula-label">${t.formulas[0].label}</div>
+                <div class="formula-expr">${t.formulas[0].expr}</div>
+                <div class="formula-note">${t.title}</div>
+              </div>
+            ` : '').join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       15. VIEW: STUDY ANALYTICS DASHBOARD
+       ========================================================================== */
+    function renderAnalytics(main) {
+      const totalMastered = state.mastered.length;
+      const overallPct = Math.round((totalMastered / TOPICS.length) * 100);
+      const quizAcc = state.quizStats.attempted > 0 ? Math.round((state.quizStats.correct / state.quizStats.attempted) * 100) : 0;
+
+      main.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+          <h1>📈 Study Analytics Dashboard</h1>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ Export / Print Study Report</button>
+        </div>
+
+        <div class="kpi-row" style="margin-bottom:22px;">
+          <div class="kpi-box"><div class="kpi-title">Topics Mastered</div><div class="kpi-value">${totalMastered} / ${TOPICS.length} (${overallPct}%)</div></div>
+          <div class="kpi-box"><div class="kpi-title">Quiz Accuracy</div><div class="kpi-value">${quizAcc}% (${state.quizStats.correct}/${state.quizStats.attempted})</div></div>
+          <div class="kpi-box"><div class="kpi-title">Flashcards Known</div><div class="kpi-value">${state.flashcardKnown.length} / ${FLASHCARDS.length}</div></div>
+          <div class="kpi-box"><div class="kpi-title">Study Streak</div><div class="kpi-value">🔥 ${state.streakDays} Day${state.streakDays > 1 ? 's' : ''}</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <h2>Branch-Wise Mastery Breakdown</h2>
+          ${BRANCHES.map(b => {
+            const bTopics = TOPICS.filter(t => t.branchId === b.id);
+            const bMast = bTopics.filter(t => state.mastered.includes(t.id)).length;
+            const pct = Math.round((bMast / bTopics.length) * 100);
+            return `
+              <div style="margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600; margin-bottom:4px;">
+                  <span>${b.icon} ${b.name}</span>
+                  <span>${bMast}/${bTopics.length} (${pct}%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="card">
+          <h2>★ Bookmarked Revision Topics (${state.bookmarks.length})</h2>
+          ${state.bookmarks.length === 0 ? '<p style="color:var(--text-muted);">No bookmarked topics yet. Click "☆ Bookmark" on any article to save it here.</p>' : `
+            <div class="related-links">
+              ${state.bookmarks.map(id => {
+                const t = TOPICS.find(x => x.id === id);
+                return t ? `<button class="related-pill" onclick="openTopic('${t.id}')">★ ${t.title}</button>` : '';
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       16. LIVE GLOBAL SEARCH & KEYBOARD SHORTCUTS
+       ========================================================================== */
+    function initSearch() {
+      const input = document.getElementById('globalSearch');
+      const box = document.getElementById('searchResults');
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.remove('open'); return; }
+        const matches = TOPICS.filter(t =>
+          t.title.toLowerCase().includes(q) ||
+          t.subtitle.toLowerCase().includes(q) ||
+          t.overview.toLowerCase().includes(q) ||
+          t.formulas.some(f => f.label.toLowerCase().includes(q) || f.expr.toLowerCase().includes(q))
+        ).slice(0, 10);
+
+        if (matches.length === 0) {
+          box.innerHTML = `<div class="search-item"><span class="search-item-branch">No matching economics topics found.</span></div>`;
+        } else {
+          box.innerHTML = matches.map(t => {
+            const b = BRANCHES.find(x => x.id === t.branchId);
+            return `<div class="search-item" onclick="openTopic('${t.id}'); document.getElementById('searchResults').classList.remove('open'); document.getElementById('globalSearch').value='';">
+              <div>
+                <div class="search-item-title">${t.title}</div>
+                <div class="search-item-branch">${b.icon} ${b.name}</div>
+              </div>
+              <span class="tag">${t.examTags[0] || 'Topic'}</span>
+            </div>`;
+          }).join('');
+        }
+        box.classList.add('open');
+      });
+
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.search-wrap')) box.classList.remove('open');
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== input) {
+          e.preventDefault();
+          input.focus();
+        } else if (e.key === 'Escape') {
+          box.classList.remove('open');
+          input.blur();
+          closeMobileSidebar();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       17. BOOTSTRAP
+       ========================================================================== */
+    window.onload = function () {
+      loadState();
+      applyTheme(state.theme);
+      updateHeaderProgress();
+      initSearch();
+
+      // Header & Sidebar Listeners
+      document.getElementById('toggleSidebarBtn').onclick = () => {
+        const sb = document.getElementById('sidebar');
+        if (window.innerWidth <= 960) sb.classList.toggle('mobile-open');
+        else sb.classList.toggle('collapsed');
+      };
+      document.getElementById('homeLogoBtn').onclick = () => selectBranch('ALL');
+      document.getElementById('headerProgressBtn').onclick = () => navigate('analytics');
+      document.getElementById('themeToggleBtn').onclick = () => {
+        const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
+        applyTheme(next);
+      };
+
+      document.querySelectorAll('.sidebar .nav-btn[data-view]').forEach(btn => {
+        btn.onclick = () => navigate(btn.dataset.view);
+      });
+
+      document.querySelectorAll('#examFilterRow .chip').forEach(chip => {
+        chip.onclick = () => {
+          state.activeExam = chip.dataset.exam;
+          document.querySelectorAll('#examFilterRow .chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          if (state.view !== 'encyclopedia') state.view = 'encyclopedia';
+          setActiveNavButtons();
+          renderMain();
+        };
+      });
+
+      setActiveNavButtons();
+      renderMain();
+    };
+  </script>
+</body>
+</html>
